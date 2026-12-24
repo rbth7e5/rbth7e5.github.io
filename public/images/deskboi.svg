@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 530" fill="none">
+  <defs>
+    <linearGradient id="metal" x2=".7" y2="1">
+      <stop stop-color="#ceeced"/><stop offset=".22" stop-color="#395658"/><stop offset=".47" stop-color="#8ba5ac"/><stop offset=".65" stop-color="#233238"/><stop offset="1" stop-color="#98a7b4"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#134e63"/><stop offset=".45" stop-color="#80d3d0"/><stop offset=".73" stop-color="#ffdeac"/><stop offset="1" stop-color="#ffc996"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".28" y2="1">
+      <stop stop-color="#27787e"/><stop offset="1" stop-color="#072937"/>
+    </linearGradient>
+    <linearGradient id="fold"><stop stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+    <clipPath id="display"><rect x="70" y="67" width="494" height="396" rx="33"/></clipPath>
+    <filter id="shade" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="2" dy="19" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+    <g id="folder"><path fill="#c0f5ff" d="M0 3Q0 0 3 0H13L17 4H32Q35 4 35 7V25H0Z"/><rect fill="#49b7fa" y="7" width="35" height="22" rx="3"/></g>
+  </defs>
+  <g transform="rotate(-6 310 265)" filter="url(#shade)">
+    <rect x="54" y="50" width="526" height="432" rx="49" fill="#020609" stroke="url(#metal)" stroke-width="5"/>
+    <rect x="59" y="55" width="516" height="420" rx="43" fill="#020608" stroke="#526268"/>
+    <g clip-path="url(#display)">
+      <path fill="url(#sky)" d="M70 67H564V463H70Z"/>
+      <circle cx="429" cy="211" r="61" fill="#fff2c8"/>
+      <path d="M70 295Q138 271 202 240T320 252Q375 276 466 220T564 162V463H70Z" fill="#538c94"/>
+      <path d="M70 183Q136 182 229 260T402 302Q500 262 564 272V463H70Z" fill="url(#hill)"/>
+      <path d="M70 319Q173 304 271 335T430 314T564 258V463H70Z" fill="#123c48"/>
+      <path d="M70 400Q180 436 352 367T564 351V463H70Z" fill="#092837"/>
+      <path d="M70 67H564V95H70Z" fill="#112937" opacity=".68"/>
+      <g font-family="Helvetica,Arial,sans-serif" fill="white" font-size="11">
+        <text x="95" y="86" font-weight="bold">Finder</text><text x="149" y="86">File　 Edit　 View　 Go</text><text x="487" y="86">9:41 AM</text>
+      </g>
+      <use href="#folder" x="500" y="118"/><use href="#folder" x="500" y="176"/>
+      <g transform="translate(116 141)" filter="url(#shade)">
+        <rect width="280" height="193" rx="13" fill="#142429"/>
+        <path d="M0 13Q0 0 13 0H267Q280 0 280 13V32H0Z" fill="#293a40"/>
+        <circle cx="16" cy="16" r="4" fill="#ff746b"/><circle cx="30" cy="16" r="4" fill="#ffca55"/><circle cx="44" cy="16" r="4" fill="#6ade86"/>
+        <text x="140" y="20" text-anchor="middle" fill="#d2e3e4" font-family="Helvetica,Arial,sans-serif" font-size="12">Terminal</text>
+        <g font-family="Menlo,monospace" font-size="14" fill="#a4b7b9">
+          <text x="21" y="65" fill="#f3fffc">$ swift build</text>
+          <text x="21" y="92">Compiling Deskboi</text>
+          <text x="21" y="119" fill="#79efcf">✓ Build complete</text>
+          <text x="21" y="154" fill="white">$</text><path fill="#79efcf" d="M39 141H47V157H39Z"/>
+        </g>
+      </g>
+      <rect x="303" y="67" width="25" height="396" fill="url(#fold)"/>
+      <rect x="300" y="74" width="44" height="14" rx="7" fill="#05080b"/>
+      <rect x="228" y="448" width="178" height="5" rx="3" fill="white" opacity=".8"/>
+      <rect x="460" y="375" width="86" height="47" rx="23.5" fill="#071517" stroke="#4a7275"/>
+      <path stroke="#79efcf" stroke-width="2.2" stroke-linejoin="round" d="M476 390h26v17h-26zM481 395h2m3 0h2m3 0h2m3 0h2m-17 4h2m3 0h2m3 0h2m3 0h2m-15 4h12m19-1 8-8 8 8"/>
+    </g>
+    <path d="M375 288L379 355L394 340L407 368L420 362L406 334L429 333Z" fill="#f5ffff" stroke="#061215" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

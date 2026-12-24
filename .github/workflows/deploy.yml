@@ -29,6 +29,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Select the published Deskboi Mac release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build=$(python3 -B scripts/deskboi.py)
+          echo "DESKBOI_MAC_BUILD=$build" >> "$GITHUB_ENV"
+
       - name: Build
         run: npm run build
 

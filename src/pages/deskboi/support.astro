@@ -1,0 +1,24 @@
+---
+import Deskboi from "../../layouts/Deskboi.astro";
+---
+<Deskboi title="Support" description="Troubleshoot Deskboi connections, Mac access and updates.">
+  <article>
+    <p class="eyebrow">Support</p>
+    <h1>Need a hand?</h1>
+    <p>New to Deskboi? <a href="/deskboi/mac/">Set up your Mac →</a></p>
+    <details open><summary>My Mac doesn’t appear</summary>
+      <p>Check Tailscale says Connected on both devices. Keep your Mac plugged in and signed in with remote access on. Under Devices, turn on <strong>Show this Mac in My Macs</strong>. Check the Apple Account and iCloud Keychain settings on both devices, then tap <strong>Check again</strong> on your phone.</p>
+    </details>
+    <details><summary>I can see the desktop but can’t click</summary>
+      <p>On the Mac, check Deskboi has Accessibility permission in System Settings → Privacy &amp; Security. In Deskboi, check that View only is off.</p>
+    </details>
+    <details><summary>My display is covered</summary>
+      <p>Private Duo keeps the display at your desk covered even after a disconnect. When you’re back at your desk, choose <strong>Use this Mac</strong> to end remote control and return the desktop to your display.</p>
+    </details>
+    <details><summary>Why is an update waiting?</summary>
+      <p>Deskboi waits for active and paused sessions to end and for your desktop to be safe to restart. Finish the session and return control at your desk. If a download fails, the installed app stays in place. Choose <strong>Check for Updates…</strong> in the Mac menu bar to retry on supported builds.</p>
+    </details>
+    <h2>Still stuck?</h2>
+    <p><a href="mailto:caijie96@gmail.com?subject=Deskboi%20support">Email Chen Caijie</a> with your macOS and iOS versions and what happened. Leave out passwords, pairing codes and private screen contents.</p>
+  </article>
+</Deskboi>

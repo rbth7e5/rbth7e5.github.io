@@ -1,0 +1,24 @@
+---
+import Deskboi from "../../layouts/Deskboi.astro";
+const build = process.env.DESKBOI_MAC_BUILD;
+const ready = build && /^[1-9][0-9]*$/.test(build);
+---
+<Deskboi title="Set up your Mac" description="Get Deskboi for Mac and connect your iPhone for the first time.">
+  <article>
+    <p class="eyebrow">Mac setup</p>
+    <h1>Get Deskboi <em>for Mac.</em></h1>
+    {ready ? <>
+      <a class="action" href={`https://github.com/rbth7e5/rbth7e5.github.io/releases/download/deskboi-mac-${build}/Deskboi-${build}.zip`}>Download for Mac <span>↓</span></a>
+      <p class="note">macOS 26 or later · Build {build} · ZIP via GitHub</p>
+      <p>Open the ZIP, move Deskboi to Applications and open it. If you’re on your iPhone, share this page with your Mac using AirDrop.</p>
+    </> : <p class="lead">Deskboi is in private testing. The Mac download will appear here when it’s available. Already have both apps? Start below.</p>}
+    <h2>Connect for the first time</h2>
+    <ol>
+      <li><strong>Start next to your Mac.</strong> Plug it in and sign in. Use the same Apple Account with iCloud Passwords &amp; Keychain on both devices.</li>
+      <li><strong>Connect with Tailscale.</strong> Install it on your <a href="https://tailscale.com/download/mac">Mac</a> and <a href="https://tailscale.com/download/ios">iPhone</a>. Sign in to the same Tailscale account and check that both say Connected.</li>
+      <li><strong>Open Deskboi on your Mac.</strong> Follow the prompts for Screen Recording and Accessibility. Turn on <strong>Allow remote access</strong>.</li>
+      <li><strong>On your iPhone, tap your Mac in My Macs.</strong> Check the codes match, then click <strong>Allow this iPhone</strong> on your Mac. Only approve a request you started.</li>
+    </ol>
+    <a href="/deskboi/support/">Can’t find your Mac? →</a>
+  </article>
+</Deskboi>

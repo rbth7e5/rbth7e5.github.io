@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/deskboi.png";
+import "../styles/deskboi.css";
+const { title, description } = Astro.props;
+const links = [["Mac setup","mac"], ["Support","support"], ["Privacy","privacy"]];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title} · Deskboi</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://chencaijie.com")} />
+  <link rel="icon" href={icon.src} />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/deskboi/"><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
+    <nav aria-label="Deskboi">
+      {links.map(([label,path]) => <a href={`/deskboi/${path}/`} aria-current={Astro.url.pathname === `/deskboi/${path}/` ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer><a href="/">A project by Chen Caijie</a><a href="/deskboi/support/">Get help →</a></footer>
+</body>
+</html>
