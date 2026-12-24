@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/deskboi.png";
+import "../styles/deskboi.css";
+const { title, description } = Astro.props;
+const pageTitle = `Deskboi — ${title}`;
+const canonical = new URL(Astro.url.pathname, "https://chencaijie.com");
+const links = [["Mac setup","mac"], ["Support","support"], ["Privacy","privacy"]];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(icon.src, canonical)} />
+  <meta property="og:image:alt" content="Deskboi app icon" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href={icon.src} />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/deskboi/"><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
+    <nav aria-label="Deskboi">
+      {links.map(([label,path]) => <a href={`/deskboi/${path}/`} aria-current={Astro.url.pathname === `/deskboi/${path}/` ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer><a href="/deskboi/">Deskboi</a><a href="/deskboi/support/">Get help →</a></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+---
+import Deskboi from "../../layouts/Deskboi.astro";
+---
+<Deskboi title="Privacy" description="How Deskboi handles your desktop, device approvals and optional connection history.">
+  <article>
+    <h1>Your <em>privacy.</em></h1>
+    <h2 id="lock">What can someone at your desk see?</h2>
+    <p>Private Duo covers your desk displays while you work. Someone at the Mac can still take control, and system prompts may appear above the cover. If you turn on <strong>Show the desktop at your desk</strong>, people there can see your session.</p>
+    <h2>Is your Mac locked when you disconnect?</h2>
+    <p>A covered Mac can still be unlocked. Lock your Mac before you leave. If it was already unlocked when you connected, it can stay unlocked behind the cover.</p>
+    <p>If you unlock your Mac through Deskboi, the app asks macOS to lock again when you disconnect. Look for <strong>Mac locked</strong> on your iPhone. If you can’t confirm the lock, check at the Mac.</p>
+    <h2>What does Deskboi store?</h2>
+    <p><strong>Connection history is off by default.</strong> If you turn it on, your iPhone keeps up to 200 connection results for up to 30 days. Deskboi doesn’t upload them automatically. You choose whether to export a summary and who receives it. Turning history off in <strong>Settings → Connection summary</strong> erases the results on your phone. Exported copies are separate.</p>
+    <p><strong>My Macs</strong> uses iCloud Keychain to sync a random Mac identifier, your Mac’s name, its Tailscale address and a discovery key across your devices. Approved phone keys stay in your Mac’s Keychain. Remove a phone in <strong>Devices</strong> to revoke access.</p>
+    <p>If you save your password for <strong>remote unlock</strong>, your Mac keeps an encrypted copy in its local Keychain. Your iPhone holds a device-only key protected by Touch ID.</p>
+    <h2>How does your screen reach your iPhone?</h2>
+    <p>Deskboi sends your Mac’s screen to your iPhone and returns your input over an authenticated connection through <a href="https://tailscale.com/privacy-policy">Tailscale</a>. Screen Recording lets the Mac app share the display. Accessibility lets it click and type for you.</p>
+    <h2>Testing on iPhone</h2>
+    <p><a href="https://testflight.apple.com/">Apple’s TestFlight</a> shares beta usage and crash information with the developer, along with feedback and screenshots you choose to send. Check screenshots for private information first.</p>
+    <h2>Downloads and support</h2>
+    <p>GitHub hosts these pages, the update feed and Mac downloads. Direct-download builds periodically check for updates. Requests can expose technical details such as your IP address to <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>. If you email the developer for help or beta updates, they receive your email address and the details you include.</p>
+    <a href="/deskboi/support/">Contact the developer →</a>
+  </article>
+</Deskboi>

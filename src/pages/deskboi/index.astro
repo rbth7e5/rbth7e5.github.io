@@ -1,0 +1,60 @@
+---
+import Deskboi from "../../layouts/Deskboi.astro";
+import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi";
+---
+<Deskboi title="Control your Mac from your iPhone" description="Check a build, reply to your coding agent or make a quick edit in the apps you left open. Approve your iPhone once, then reconnect by name.">
+  <section class="hero">
+    <div>
+      <h1>Your Mac.<br/><em>In your pocket.</em></h1>
+      <p class="lead">Control your Mac from your iPhone. Check a build, reply to your coding agent or make a quick edit, right where you left off.</p>
+      <div class="actions">
+        <a class="action" href={iphoneLink}>{iphoneAction}</a>
+        {macBuild && <a href="/deskboi/mac/">Get Deskboi for Mac <span aria-hidden="true">→</span></a>}
+      </div>
+      {testFlightURL && <p class="note"><a href="/deskboi/support/#testflight">How to install the beta</a></p>}
+      {testFlightURL && !macBuild && <p class="note">You can practice on iPhone. The Mac download isn’t available yet.</p>}
+      <p class="requirements">iOS 27.1 or later <a href="/deskboi/mac/#requirements">Mac &amp; Tailscale requirements</a></p>
+    </div>
+    <img class="art" src="/images/deskboi.svg" alt="Illustration of a Mac build finishing on an unfolded iPhone Duo" width="620" height="530" />
+  </section>
+
+  <section class="simplicity">
+    <h2>Set up once.<br/><em>Pick up anytime.</em></h2>
+    <p>Deskboi finds your Mac automatically. Approve your iPhone once, then choose your Mac by name whenever you need it. No IP addresses to remember. No Deskboi account to create.</p>
+  </section>
+
+  <section class="readiness" aria-labelledby="readiness-title">
+    <div>
+      <h2 id="readiness-title">Know it works before you leave.</h2>
+      <p>Test your connection over cellular while you’re still at your desk. Try clicking and typing. If you use remote unlock, check that you can sign in and your Mac locks again when you disconnect.</p>
+      <a href="/deskboi/mac/#before-you-leave">How to test your connection <span aria-hidden="true">→</span></a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="currentColor" />
+        <path d="m14 24 7 7 14-15" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <figcaption>
+        <span>When all checks pass on your iPhone</span>
+        <strong>You’re ready to connect away from home.</strong>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="features" aria-label="Using Deskboi">
+    <div>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" rx="4"/><path d="M13 26h6M12 9l4 12 2-6 5-2z"/></svg>
+      <h2>A trackpad under your thumb.</h2>
+      <p>Move the pointer, click and type directly from your iPhone. Fold an iPhone Duo like a laptop and the keyboard moves below your desktop.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4m-9 8 2 2 5-5"/></svg>
+      <h2>Keep your work to yourself.</h2>
+      <p>Deskboi covers your Mac’s displays during private sessions so your work stays out of sight at your desk. <a href="/deskboi/privacy/#lock">What can someone at your desk see?</a></p>
+    </div>
+  </section>
+  <div class="closing">
+    <a class="action" href={iphoneLink}>{iphoneAction}</a>
+    {testFlightURL && !macBuild && <p class="note">You can practice on iPhone. The Mac download isn’t available yet.</p>}
+  </div>
+</Deskboi>

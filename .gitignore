@@ -4,3 +4,6 @@ dist
 .DS_Store
 .idea
 .astro
+
+# Generated from the public release during deployment
+/public/deskboi/appcast.xml

@@ -1,0 +1,45 @@
+---
+import Deskboi from "../../layouts/Deskboi.astro";
+import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi";
+---
+<Deskboi title="Set up your Mac" description="See what you need to connect your iPhone to your Mac and test remote access before you leave.">
+  <article>
+    <p class="eyebrow">Mac setup</p>
+    <h1>Set up <em>your Mac.</em></h1>
+    {macBuild ? <>
+      <a class="action" href={`https://github.com/rbth7e5/rbth7e5.github.io/releases/download/deskboi-mac-${macBuild}/Deskboi-${macBuild}.zip`}>Download for Mac <span aria-hidden="true">↓</span></a>
+      <p class="note">macOS 26 or later · Build {macBuild} · ZIP via GitHub</p>
+      <p>Open the ZIP, move Deskboi to Applications and open it. On your iPhone? AirDrop this page to your Mac.</p>
+      <a href={iphoneLink}>{iphoneAction} →</a>
+      <p class="note">{testFlightURL ? "Install the iPhone beta through TestFlight to connect to this Mac." : "You’ll need the iPhone app to connect. It’s currently in internal testing."}</p>
+    </> : <>
+      <p class="lead">The Mac download isn’t available yet. {testFlightURL ? "You can practice with the iPhone beta in the meantime." : "The iPhone beta is currently limited to internal testers."}</p>
+      <a class="action" href={iphoneLink}>{iphoneAction}</a>
+    </>}
+
+    <h2 id="requirements">What you’ll need</h2>
+    <ul>
+      <li><strong>iPhone with iOS 27.1 or later.</strong> You can type on any supported iPhone. On iPhone Duo, a horizontal fold puts the keyboard below the desktop.</li>
+      <li><strong>Mac with macOS 26 or later.</strong> Leave it plugged in and signed in. A closed MacBook needs a powered display.</li>
+      <li><strong>Tailscale on both devices.</strong> Deskboi uses Tailscale to connect your iPhone and Mac privately. No Deskboi account needed.</li>
+    </ul>
+
+    <h2>Connect for the first time</h2>
+    <ol>
+      <li><strong>Start next to your Mac.</strong> With the same Apple Account and iCloud Passwords &amp; Keychain on both devices, Deskboi can find your Mac automatically.</li>
+      <li><strong>Connect with Tailscale.</strong> Use the same Tailscale account on both devices. If you need the app, get it for <a href="https://tailscale.com/download/mac">Mac</a> and <a href="https://tailscale.com/download/ios">iPhone</a>. Check that both say <strong>Connected</strong>.</li>
+      <li><strong>Open Deskboi on your Mac.</strong> Follow the prompts for Screen Recording and Accessibility. Turn on <strong>Allow remote access</strong>.</li>
+      <li><strong>On your iPhone, choose your computer in My Macs.</strong> Check the codes match, then click <strong>Allow this iPhone</strong> on your Mac. Only approve a request you started.</li>
+    </ol>
+    <a href="/deskboi/support/#find-mac">Can’t find your Mac? →</a>
+    <h2 id="before-you-leave">Test your connection before you leave</h2>
+    <p><strong>Remote unlock is off by default.</strong> If you want to sign in from your iPhone while your Mac is locked, set it up before you go.</p>
+    <p>End your session and open <strong>Deskboi → Settings</strong> on your Mac. Leave <strong>View only</strong> and <strong>Show the desktop at your desk</strong> off, then turn on <strong>Allow remote unlock</strong>.</p>
+    <ol>
+      <li><strong>Switch to cellular.</strong> End any active session and turn off Wi-Fi on your iPhone while you’re still at your desk. Keep Tailscale connected.</li>
+      <li><strong>Connect from My Macs.</strong> If you enabled remote unlock, lock your Mac first and sign in from your iPhone. Move the pointer and type a few words in a blank note.</li>
+      <li><strong>Disconnect.</strong> If you unlocked the Mac remotely, look for <strong>Mac locked</strong> on your iPhone. If you can’t confirm it, check at your Mac. Turn Wi-Fi back on.</li>
+    </ol>
+    <p>Lock the Mac before leaving it unattended. <a href="/deskboi/privacy/#lock">How privacy and locking work →</a></p>
+  </article>
+</Deskboi>
