@@ -1,0 +1,51 @@
+---
+import Icon from "./ui/Icon.astro";
+---
+
+<footer class="border-t border-slate-800 py-12">
+  <div class="mx-auto max-w-4xl px-6 text-center">
+    <div class="mb-6 flex justify-center gap-6 text-slate-400">
+      <a
+        href="https://github.com/rbth7e5"
+        target="_blank"
+        rel="noopener"
+        data-ga-event="external_link_click"
+        data-ga-label="github"
+        class="transition-colors hover:text-amber-400"
+        aria-label="GitHub"
+      >
+        <Icon name="github" />
+      </a>
+      <a
+        href="https://www.linkedin.com/in/chen-caijie/"
+        target="_blank"
+        rel="noopener"
+        data-ga-event="external_link_click"
+        data-ga-label="linkedin"
+        class="transition-colors hover:text-amber-400"
+        aria-label="LinkedIn"
+      >
+        <Icon name="linkedin" />
+      </a>
+      <a
+        href="mailto:caijie96@gmail.com"
+        data-ga-event="contact_click"
+        data-ga-label="footer"
+        class="transition-colors hover:text-amber-400"
+        aria-label="Email"
+      >
+        <Icon name="email" />
+      </a>
+      <a
+        href="mailto:caijie96@gmail.com?subject=Resume%20request"
+        data-ga-event="contact_click"
+        data-ga-label="footer"
+        class="transition-colors hover:text-amber-400"
+        aria-label="Request CV by email"
+      >
+        <Icon name="resume" />
+      </a>
+    </div>
+    <p class="text-sm text-slate-500">&copy; 2026 Chen Caijie</p>
+  </div>
+</footer>

@@ -1,0 +1,316 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InteractiveAvatar from "../components/InteractiveAvatar.astro";
+import ProjectCarousel from "../components/ProjectCarousel.astro";
+import Footer from "../components/Footer.astro";
+import Skills from "../components/Skills.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import WorkCard from "../components/ui/WorkCard.astro";
+import Carousel from "../components/ui/Carousel.astro";
+import Navbar from "../components/Navbar.astro";
+---
+
+<Layout>
+  <!-- Spinner loader -->
+  <div id="loader" class="loading"></div>
+
+  <!-- SVG Spotlight Mask -->
+  <svg viewBox="0 0 100vw 100vh" class="mask">
+    <defs>
+      <mask id="mask" x="0" y="0" width="100%" height="100%">
+        <rect x="0" y="0" width="100%" height="100%" fill="#fff" />
+        <circle />
+      </mask>
+    </defs>
+    <rect
+      x="0"
+      y="0"
+      width="100%"
+      height="100%"
+      mask="url(#mask)"
+      fill-opacity="0.7"
+    />
+  </svg>
+
+  <!-- Background Blur Overlay -->
+  <div class="background-overlay"></div>
+
+  <!-- Draggable avatar component -->
+  <InteractiveAvatar />
+
+  <!-- Scrollable content container -->
+  <div id="scroll-container" class="scroll-container">
+    <!-- Navbar -->
+    <Navbar />
+
+    <!-- Sections -->
+    <section id="home" class="home">
+      <div class="intro"></div>
+    </section>
+
+    <section id="about" class="about py-16 md:py-24 border-t border-slate-900/60">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <SectionHeading>Work Experience</SectionHeading>
+
+        <Carousel id="experience-carousel">
+          <!-- TTD - featured card -->
+          <WorkCard
+            company="The Trade Desk"
+            role="Senior Software Engineer"
+            image="/images/ttd.jpeg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p class="text-sm text-slate-300 leading-relaxed font-sans mb-3">
+              I build software for advertisers, from the React and TypeScript frontend to the C# and .NET backend.
+            </p>
+            <ul class="space-y-3 mt-4 border-t border-slate-800/60 pt-4">
+              <li class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-amber-500 mt-1 shrink-0">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>
+                  Built a <strong class="text-white font-medium">creative library</strong> where advertisers can search, edit and assign ads in bulk.
+                </span>
+              </li>
+              <li class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-amber-500 mt-1 shrink-0">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>
+                  Built <strong class="text-white font-medium">troubleshooting tools</strong> to help advertisers find out why an ad isn’t running.
+                </span>
+              </li>
+              <li class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-amber-500 mt-1 shrink-0">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>
+                  Led work on a <strong class="text-white font-medium">campaign overview</strong> that brings key settings together in one place.
+                </span>
+              </li>
+            </ul>
+          </WorkCard>
+
+          <!-- Shopee -->
+          <WorkCard
+            company="Shopee"
+            role="Front-end Software Engineer"
+            image="/images/campaigns.svg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p class="text-sm text-slate-300 leading-relaxed font-sans flex-1">
+              My team worked on internal tools that allowed business
+              operators to configure campaign sites easily without code. I
+              also contributed to internal projects that improved
+              engineering productivity.
+            </p>
+          </WorkCard>
+
+          <!-- Trabble -->
+          <WorkCard
+            company="Trabble"
+            role="Software Engineer Intern"
+            image="/images/booking.svg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p class="text-sm text-slate-300 leading-relaxed font-sans flex-1">
+              I built a web application for booking meeting rooms and other facilities using Blazor.
+            </p>
+          </WorkCard>
+
+          <!-- Coord -->
+          <WorkCard
+            company="Coord"
+            role="Software Engineer Intern"
+            image="/images/streets.svg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p class="text-sm text-slate-300 leading-relaxed font-sans flex-1">
+              I worked on software for managing curb space as part of the NUS Overseas Colleges program.
+            </p>
+          </WorkCard>
+
+          <WorkCard
+            company="NUS"
+            role="Teaching Assistant"
+            image="/images/nus.jpg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p>While studying Computer Science at the National University of Singapore, I taught software engineering tutorials and helped students with their team projects.</p>
+          </WorkCard>
+        </Carousel>
+
+        <SectionHeading class="mt-20">Projects</SectionHeading>
+        <ProjectCarousel />
+
+        <Skills />
+      </div>
+    </section>
+
+    <section id="contact" class="contact pb-24">
+      <Footer />
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const navbar = document.getElementById("navbar") as HTMLElement;
+
+  // Scroll scrolled-state class toggling
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      document.body.classList.add("scrolled");
+    } else {
+      document.body.classList.remove("scrolled");
+    }
+  });
+
+  // Nav Highlighter logic
+  const sections = document.querySelectorAll("section[id]");
+  const navHighlighter = () => {
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const scrollY = window.scrollY;
+    sections.forEach((current) => {
+      const sectionHeight = (current as HTMLElement).offsetHeight;
+      const sectionTop = (current as HTMLElement).offsetTop - 120; // Trigger slightly early
+      const sectionId = current.getAttribute("id");
+      const element = document.querySelector(`#navbar a[href*="${sectionId}"]`);
+      const listElement = document.querySelector(`.nav-list a[href*="${sectionId}"]`);
+      const avatarText = document.getElementById("avatar-text");
+
+      if (atBottom ? sectionId === "contact" : scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+        if (avatarText) {
+          switch (sectionId) {
+            case "home":
+              avatarText.innerText = "Hello I'm Caijie";
+              break;
+            case "about":
+              avatarText.innerText = "All About Me";
+              break;
+            case "contact":
+              avatarText.innerText = "Get in touch";
+              break;
+          }
+        }
+        element?.classList.add("active-light");
+        listElement?.classList.add("active-light");
+      } else {
+        element?.classList.remove("active-light");
+        listElement?.classList.remove("active-light");
+      }
+    });
+  };
+  window.addEventListener("scroll", navHighlighter);
+
+  // Load handler (fades out spinner loader)
+  window.addEventListener("load", function () {
+    setTimeout(() => {
+      const loader = document.getElementById("loader");
+      if (loader) loader.remove();
+      document.body.classList.add("background-cover");
+      const scrollCont = document.getElementById("scroll-container");
+      const avatar = document.getElementById("avatar");
+      if (scrollCont) scrollCont.style.visibility = "visible";
+      if (avatar) avatar.style.visibility = "visible";
+    }, 1000);
+  });
+</script>
+
+<style>
+/* Spinner Loader */
+.loading {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+  position: fixed;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 99999;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Background & Spotlight Mask */
+:global(.background-cover) {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-image: url("/images/cover.jpeg") !important;
+  background-attachment: fixed;
+  min-height: 100vh;
+  width: 100vw;
+  z-index: -1;
+}
+
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mask circle {
+  r: 100%;
+  animation: spotlight 0.5s ease 1;
+  animation-fill-mode: forwards;
+  animation-delay: 500ms;
+  cx: 50%;
+  cy: 60%;
+}
+
+@media only screen and (min-width: 768px) {
+  .mask circle {
+    cx: 50%;
+    cy: 50%;
+  }
+}
+
+@keyframes spotlight {
+  to {
+    r: 0;
+  }
+}
+
+/* Sections */
+.home,
+.about,
+.contact {
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.home {
+  height: 100vh;
+}
+</style>
