@@ -13,9 +13,9 @@ import Icon from "./ui/Icon.astro";
       <Icon name="about" class="h-4 w-4" />
       <span>About</span>
     </a>
-    <a class="list-icon" href="#timeline" style="--i: 2; --len: 7;">
-      <Icon name="timeline" class="h-4 w-4" />
-      <span>Timeline</span>
+    <a class="list-icon" href="#contact" style="--i: 2; --len: 7;">
+      <Icon name="email" class="h-4 w-4" />
+      <span>Contact</span>
     </a>
     <a class="list-icon" href="https://www.github.com/rbth7e5" target="_blank" rel="noopener" style="--i: 3; --len: 7;">
       <Icon name="github" class="h-4 w-4" />
@@ -29,9 +29,9 @@ import Icon from "./ui/Icon.astro";
       <Icon name="email" class="h-4 w-4" />
       <span>Email</span>
     </a>
-    <a class="list-icon" id="resume-icon" style="--i: 6; --len: 7; cursor: pointer;">
+    <a class="list-icon" href="mailto:caijie96@gmail.com?subject=Resume%20request" style="--i: 6; --len: 7; cursor: pointer;">
       <Icon name="resume" class="h-4 w-4" />
-      <span>Resume</span>
+      <span>Request CV</span>
     </a>
   </div>
   <div class="speech-bubble">
@@ -41,13 +41,11 @@ import Icon from "./ui/Icon.astro";
     <p id="intro-text" class="text-sm md:text-base leading-relaxed">
       I love to build things and solve complex problems!
       <br />
-      Currently, I'm a Senior Software Engineer at <strong class="text-white font-semibold">The Trade Desk</strong> in the Singapore Office.
+      Currently, I'm a Senior Software Engineer at <strong class="text-white font-semibold">The Trade Desk</strong>.
       <br />
       I have a cat, I love singing, and I love skiing!
       <br />
-      Scroll down to find out more! You can also find the source code for
-      this website
-      <a href="https://github.com/rbth7e5/rbth7e5.github.io" class="text-amber-400 hover:text-amber-300 transition-colors">here</a>.
+      Scroll down to find out more!
     </p>
   </div>
 </div>
@@ -141,22 +139,10 @@ import Icon from "./ui/Icon.astro";
     }
   };
 
-  const downloadResume = () => {
-    window.open(
-      "https://docs.google.com/document/d/1NPI-piwKe-UpZ0HXgYMwgq9PFD0h3gsX1yV5ZfGd3ko/edit?usp=sharing",
-      "_blank"
-    )?.focus();
-  };
-
   // Initialize
   const avatarEl = document.getElementById("avatar");
   if (avatarEl) {
     dragElement(avatarEl);
-  }
-
-  const resumeIcon = document.getElementById("resume-icon");
-  if (resumeIcon) {
-    resumeIcon.onclick = downloadResume;
   }
 
   // Spacing listeners

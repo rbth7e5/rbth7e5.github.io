@@ -2,10 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import InteractiveAvatar from "../components/InteractiveAvatar.astro";
 import ProjectCarousel from "../components/ProjectCarousel.astro";
-import Timeline from "../components/Timeline.astro";
+import Footer from "../components/Footer.astro";
 import Skills from "../components/Skills.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
-import GlassCard from "../components/ui/GlassCard.astro";
 import WorkCard from "../components/ui/WorkCard.astro";
 import Carousel from "../components/ui/Carousel.astro";
 import Navbar from "../components/Navbar.astro";
@@ -58,14 +57,13 @@ import Navbar from "../components/Navbar.astro";
           <WorkCard
             company="The Trade Desk"
             role="Senior Software Engineer"
-            period="Aug 2022 – Present"
             image="/images/ttd.jpeg"
             featured
             class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
             animate={false}
           >
             <p class="text-sm text-slate-300 leading-relaxed font-sans mb-3">
-              I've been at The Trade Desk for over 4 years now, working on the Kokai platform which is TTD's next-generation DSP UI. My work covers the full stack, from React and TypeScript on the frontend to C# and .NET on the backend.
+              I build software for advertisers, from the React and TypeScript frontend to the C# and .NET backend.
             </p>
             <ul class="space-y-3 mt-4 border-t border-slate-800/60 pt-4">
               <li class="flex items-start gap-3 text-sm text-slate-300">
@@ -75,7 +73,7 @@ import Navbar from "../components/Navbar.astro";
                   </svg>
                 </span>
                 <span>
-                  Built the <strong class="text-white font-medium">Creative Library</strong> from the ground up, covering everything from list views and search to bulk operations and assignment workflows.
+                  Built a <strong class="text-white font-medium">creative library</strong> where advertisers can search, edit and assign ads in bulk.
                 </span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-300">
@@ -85,7 +83,7 @@ import Navbar from "../components/Navbar.astro";
                   </svg>
                 </span>
                 <span>
-                  Built the <strong class="text-white font-medium">Creative Troubleshooting System</strong>, a card-based UI that surfaced bid blocking issues with creatives that could impact ad group spend.
+                  Built <strong class="text-white font-medium">troubleshooting tools</strong> to help advertisers find out why an ad isn’t running.
                 </span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-300">
@@ -95,7 +93,7 @@ import Navbar from "../components/Navbar.astro";
                   </svg>
                 </span>
                 <span>
-                  Led the <strong class="text-white font-medium">Campaign Settings Snapshot</strong> feature, a modular overview of campaign configuration that sees thousands of clicks every day.
+                  Led work on a <strong class="text-white font-medium">campaign overview</strong> that brings key settings together in one place.
                 </span>
               </li>
             </ul>
@@ -105,7 +103,7 @@ import Navbar from "../components/Navbar.astro";
           <WorkCard
             company="Shopee"
             role="Front-end Software Engineer"
-            image="/images/shopee.jpeg"
+            image="/images/campaigns.svg"
             featured
             class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
             animate={false}
@@ -122,15 +120,13 @@ import Navbar from "../components/Navbar.astro";
           <WorkCard
             company="Trabble"
             role="Software Engineer Intern"
-            image="/images/trabble.png"
+            image="/images/booking.svg"
             featured
             class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
             animate={false}
           >
             <p class="text-sm text-slate-300 leading-relaxed font-sans flex-1">
-              Built a facility/meeting booking web application using Blazor.
-              I joined Trabble after being recalled from New York due to
-              COVID-19.
+              I built a web application for booking meeting rooms and other facilities using Blazor.
             </p>
           </WorkCard>
 
@@ -138,16 +134,25 @@ import Navbar from "../components/Navbar.astro";
           <WorkCard
             company="Coord"
             role="Software Engineer Intern"
-            image="/images/coord.jpeg"
+            image="/images/streets.svg"
             featured
             class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
             animate={false}
           >
             <p class="text-sm text-slate-300 leading-relaxed font-sans flex-1">
-              A year long internship I took as part of the NUS Overseas
-              College program. It was cut short due to COVID-19. Pictured
-              here is Sara, my colleague!
+              I worked on software for managing curb space as part of the NUS Overseas Colleges program.
             </p>
+          </WorkCard>
+
+          <WorkCard
+            company="NUS"
+            role="Teaching Assistant"
+            image="/images/nus.jpg"
+            featured
+            class="snap-start shrink-0 w-full min-h-[420px] md:h-[380px]"
+            animate={false}
+          >
+            <p>While studying Computer Science at the National University of Singapore, I taught software engineering tutorials and helped students with their team projects.</p>
           </WorkCard>
         </Carousel>
 
@@ -158,14 +163,10 @@ import Navbar from "../components/Navbar.astro";
       </div>
     </section>
 
-    <section id="timeline" class="timeline-section py-16 md:py-24 border-t border-slate-900/60">
-      <div class="container mx-auto px-6 max-w-5xl">
-        <SectionHeading>Timeline</SectionHeading>
-        <GlassCard>
-          <Timeline />
-        </GlassCard>
-      </div>
+    <section id="contact" class="contact pb-24">
+      <Footer />
     </section>
+  </div>
 </Layout>
 
 <script>
@@ -183,7 +184,8 @@ import Navbar from "../components/Navbar.astro";
   // Nav Highlighter logic
   const sections = document.querySelectorAll("section[id]");
   const navHighlighter = () => {
-    let scrollY = window.scrollY;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const scrollY = window.scrollY;
     sections.forEach((current) => {
       const sectionHeight = (current as HTMLElement).offsetHeight;
       const sectionTop = (current as HTMLElement).offsetTop - 120; // Trigger slightly early
@@ -192,7 +194,7 @@ import Navbar from "../components/Navbar.astro";
       const listElement = document.querySelector(`.nav-list a[href*="${sectionId}"]`);
       const avatarText = document.getElementById("avatar-text");
 
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+      if (atBottom ? sectionId === "contact" : scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
         if (avatarText) {
           switch (sectionId) {
             case "home":
@@ -201,8 +203,8 @@ import Navbar from "../components/Navbar.astro";
             case "about":
               avatarText.innerText = "All About Me";
               break;
-            case "timeline":
-              avatarText.innerText = "My Timeline";
+            case "contact":
+              avatarText.innerText = "Get in touch";
               break;
           }
         }
@@ -228,17 +230,6 @@ import Navbar from "../components/Navbar.astro";
       if (avatar) avatar.style.visibility = "visible";
     }, 1000);
   });
-
-  // Resume button click handler
-  const resumeBtn = document.getElementById("navbar-resume");
-  if (resumeBtn) {
-    resumeBtn.addEventListener("click", () => {
-      window.open(
-        "https://docs.google.com/document/d/1NPI-piwKe-UpZ0HXgYMwgq9PFD0h3gsX1yV5ZfGd3ko/edit?usp=sharing",
-        "_blank"
-      )?.focus();
-    });
-  }
 </script>
 
 <style>
@@ -313,7 +304,7 @@ import Navbar from "../components/Navbar.astro";
 /* Sections */
 .home,
 .about,
-.timeline-section {
+.contact {
   color: white;
   display: flex;
   flex-direction: column;
