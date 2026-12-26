@@ -8,5 +8,5 @@ if (testFlightURL && !/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$
 }
 
 export const iphoneLink = testFlightURL ||
-  "mailto:caijie96@gmail.com?subject=Deskboi%20beta&body=Please%20let%20me%20know%20when%20I%20can%20try%20Deskboi%20on%20TestFlight.";
-export const iphoneAction = testFlightURL ? "Join on TestFlight" : "Notify me when the beta opens";
+  "mailto:caijie96@gmail.com?subject=Deskboi%20beta&body=Please%20send%20me%20a%20TestFlight%20invitation%20for%20Deskboi%20on%20iPhone.";
+export const iphoneAction = testFlightURL ? "Join on TestFlight" : "Request a beta invite";

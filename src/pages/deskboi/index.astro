@@ -11,7 +11,7 @@ import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi
         <a class="action" href={iphoneLink}>{iphoneAction}</a>
         {macBuild && <a href="/deskboi/mac/">Get Deskboi for Mac <span aria-hidden="true">→</span></a>}
       </div>
-      {testFlightURL && <p class="note"><a href="/deskboi/support/#testflight">How to install the beta</a></p>}
+      <p class="note">{!testFlightURL && "The iPhone beta is by invitation. "}<a href="/deskboi/support/#testflight">How to install with TestFlight</a></p>
       {testFlightURL && !macBuild && <p class="note">You can practice on iPhone. The Mac download isn’t available yet.</p>}
       <p class="requirements">iOS 27.1 or later <a href="/deskboi/mac/#requirements">Mac &amp; Tailscale requirements</a></p>
     </div>
@@ -20,13 +20,13 @@ import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi
 
   <section class="simplicity">
     <h2>Set up once.<br/><em>Pick up anytime.</em></h2>
-    <p>Deskboi finds your Mac automatically. Approve your iPhone once, then choose your Mac by name whenever you need it. No IP addresses to remember. No Deskboi account to create.</p>
+    <p>Sign in to the same Tailscale network inside Deskboi on both devices. Approve your iPhone at your Mac, then reconnect by name. No IP addresses to remember. No Deskboi account to create.</p>
   </section>
 
   <section class="readiness" aria-labelledby="readiness-title">
     <div>
       <h2 id="readiness-title">Know it works before you leave.</h2>
-      <p>Test your connection over cellular while you’re still at your desk. Try clicking and typing. If you use remote unlock, check that you can sign in and your Mac locks again when you disconnect.</p>
+      <p>Test your connection over cellular while you’re still at your desk. Try clicking and typing. To reconnect while your Mac is locked, set up remote unlock and test it before you leave.</p>
       <a href="/deskboi/mac/#before-you-leave">How to test your connection <span aria-hidden="true">→</span></a>
     </div>
     <figure>
@@ -35,8 +35,8 @@ import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi
         <path d="m14 24 7 7 14-15" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <figcaption>
-        <span>When all checks pass on your iPhone</span>
-        <strong>You’re ready to connect away from home.</strong>
+        <span>After you disconnect on iPhone</span>
+        <strong>Look for “Mac locked” in My Macs.</strong>
       </figcaption>
     </figure>
   </section>
