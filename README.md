@@ -24,4 +24,4 @@ Pushes to `main` trigger the GitHub Actions workflow in `.github/workflows/deplo
 
 Mac downloads and the Sparkle update feed are generated from GitHub Releases.
 
-`DESKBOI_TESTFLIGHT_URL` controls the iPhone beta button. Redeploy Pages after changing it.
+Set `DESKBOI_TESTFLIGHT_URL` to show **Join on TestFlight** or clear it to show **Beta enrollment closed**. Redeploy Pages after changing it.

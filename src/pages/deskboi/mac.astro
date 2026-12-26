@@ -1,6 +1,6 @@
 ---
 import Deskboi from "../../layouts/Deskboi.astro";
-import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi";
+import { macBuild, testFlightURL } from "../../deskboi";
 ---
 <Deskboi title="Set up your Mac" description="See what you need to connect your iPhone to your Mac and test remote access before you leave.">
   <article>
@@ -10,12 +10,10 @@ import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi
       <a class="action" href={`https://github.com/rbth7e5/rbth7e5.github.io/releases/download/deskboi-mac-${macBuild}/Deskboi-${macBuild}.zip`}>Download for Mac <span aria-hidden="true">↓</span></a>
       <p class="note">macOS 26 or later · Build {macBuild} · ZIP via GitHub</p>
       <p>Open the ZIP, move Deskboi to Applications and open it. On your iPhone? AirDrop this page to your Mac.</p>
-      <a href={iphoneLink}>{iphoneAction} →</a>
-      <p class="note">{testFlightURL ? "Install the iPhone beta through TestFlight to connect to this Mac." : "The iPhone beta is available by invitation through TestFlight."}</p>
-    </> : <>
-      <p class="lead">The Mac download isn’t available yet. You can practice with the iPhone beta in the meantime.</p>
-      <a class="action" href={iphoneLink}>{iphoneAction}</a>
-    </>}
+    </> : <p class="lead">The Mac download is currently unavailable.</p>}
+    {testFlightURL ? (
+      <a class={macBuild ? undefined : "action"} href={testFlightURL}>Join on TestFlight</a>
+    ) : <p class="note">Beta enrollment closed</p>}
 
     <h2 id="requirements">What you’ll need</h2>
     <ul>

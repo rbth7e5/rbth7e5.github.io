@@ -1,21 +1,19 @@
 ---
 import Deskboi from "../../layouts/Deskboi.astro";
-import { iphoneAction, iphoneLink, testFlightURL } from "../../deskboi";
+import { testFlightURL } from "../../deskboi";
 ---
 <Deskboi title="Support" description="Get help with TestFlight, find your Mac, set up remote unlock or troubleshoot a connection.">
   <article>
     <p class="eyebrow">Support</p>
     <h1>Need a hand?</h1>
-    <h2 id="testflight">Install the iPhone beta</h2>
-    {!testFlightURL && <>
-      <p>The iPhone beta is available by invitation. <a href={iphoneLink}>{iphoneAction}</a></p>
-      <p><strong>Already have an invitation?</strong> Follow these steps on your iPhone.</p>
-    </>}
-    <ol>
-      <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">Apple’s TestFlight</a> on your iPhone with iOS 27.1 or later.</li>
-      <li>{testFlightURL ? <a href={iphoneLink}>{iphoneAction}</a> : <>Open your invitation email and tap <strong>View in TestFlight</strong>.</>}</li>
-      <li>Accept the invitation and tap <strong>Install</strong>. Open Deskboi and choose <strong>My Macs → Settings → Try the controls</strong> to practice.</li>
-    </ol>
+    <h2 id="testflight">iPhone beta</h2>
+    {testFlightURL ? (
+      <ol>
+        <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">Apple’s TestFlight</a> on your iPhone with iOS 27.1 or later.</li>
+        <li><a href={testFlightURL}>Join on TestFlight</a> and tap <strong>Install</strong>.</li>
+        <li>Open Deskboi and choose <strong>My Macs → Settings → Try the controls</strong> to practice.</li>
+      </ol>
+    ) : <p>Beta enrollment closed</p>}
     <h2>Connect to your Mac</h2>
     <p>First time? <a href="/deskboi/mac/">Set up your Mac</a> or <a href="/deskboi/mac/#before-you-leave">test your connection before you leave</a>.</p>
     <details open id="find-mac"><summary>I can’t find my Mac</summary>
