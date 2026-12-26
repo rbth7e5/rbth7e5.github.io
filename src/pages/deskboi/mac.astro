@@ -1,6 +1,6 @@
 ---
 import Deskboi from "../../layouts/Deskboi.astro";
-import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi";
+import { macBuild, testFlightURL } from "../../deskboi";
 ---
 <Deskboi title="Set up your Mac" description="See what you need to connect your iPhone to your Mac and test remote access before you leave.">
   <article>
@@ -10,35 +10,33 @@ import { iphoneAction, iphoneLink, macBuild, testFlightURL } from "../../deskboi
       <a class="action" href={`https://github.com/rbth7e5/rbth7e5.github.io/releases/download/deskboi-mac-${macBuild}/Deskboi-${macBuild}.zip`}>Download for Mac <span aria-hidden="true">↓</span></a>
       <p class="note">macOS 26 or later · Build {macBuild} · ZIP via GitHub</p>
       <p>Open the ZIP, move Deskboi to Applications and open it. On your iPhone? AirDrop this page to your Mac.</p>
-      <a href={iphoneLink}>{iphoneAction} →</a>
-      <p class="note">{testFlightURL ? "Install the iPhone beta through TestFlight to connect to this Mac." : "You’ll need the iPhone app to connect. It’s currently in internal testing."}</p>
-    </> : <>
-      <p class="lead">The Mac download isn’t available yet. {testFlightURL ? "You can practice with the iPhone beta in the meantime." : "The iPhone beta is currently limited to internal testers."}</p>
-      <a class="action" href={iphoneLink}>{iphoneAction}</a>
-    </>}
+    </> : <p class="lead">The Mac download is currently unavailable.</p>}
+    {testFlightURL ? (
+      <a class={macBuild ? undefined : "action"} href={testFlightURL}>Join on TestFlight</a>
+    ) : <p class="note">Beta enrollment closed</p>}
 
     <h2 id="requirements">What you’ll need</h2>
     <ul>
       <li><strong>iPhone with iOS 27.1 or later.</strong> You can type on any supported iPhone. On iPhone Duo, a horizontal fold puts the keyboard below the desktop.</li>
       <li><strong>Mac with macOS 26 or later.</strong> Leave it plugged in and signed in. A closed MacBook needs a powered display.</li>
-      <li><strong>A Tailscale account.</strong> Deskboi includes Tailscale. You can leave a separate Tailscale app connected to another network. <a href="/deskboi/privacy/#network">What does Tailscale see?</a></li>
+      <li><strong>A Tailscale account.</strong> Deskboi includes Tailscale on both devices. You can leave a separate Tailscale app connected to another network. <a href="/deskboi/privacy/#network">What does Tailscale see?</a></li>
     </ul>
 
     <h2>Connect for the first time</h2>
     <ol>
-      <li><strong>Start next to your Mac.</strong> Install the latest Deskboi on both devices before you leave. You can use different Apple Accounts.</li>
-      <li><strong>Choose Sign in with Tailscale inside each Deskboi app.</strong> Select the same network in both browsers. Each app adds its own device. If the network requires approval, wait for its administrator to approve both devices.</li>
-      <li><strong>Open Deskboi on your Mac.</strong> Follow the prompts for Screen Recording and Accessibility. Turn on <strong>Allow remote access</strong>.</li>
-      <li><strong>On your iPhone, choose your computer in My Macs.</strong> Compare the values on both screens. If they match, click <strong>Allow this iPhone</strong> on your Mac. Only approve a request you started.</li>
+      <li><strong>Start next to your Mac.</strong> Install Deskboi on both devices. If you’re upgrading, update your Mac first. You can use different Apple Accounts.</li>
+      <li><strong>Choose Sign in with Tailscale inside each Deskboi app.</strong> Select the same network in both browsers. Each app adds its own device to that network. If the network requires approval, wait for its administrator to approve both devices.</li>
+      <li><strong>On your Mac,</strong> follow the prompts for Screen Recording and Accessibility. Turn on <strong>Allow remote access</strong>. You can leave Apple Screen Sharing off.</li>
+      <li><strong>On your iPhone, choose your computer in My Macs.</strong> Unlock your iPhone and compare the letters and numbers on both screens. If they match, click <strong>Allow this iPhone</strong> on your Mac. Only approve a request you started.</li>
     </ol>
     <a href="/deskboi/support/#find-mac">Can’t find your Mac? →</a>
     <h2 id="before-you-leave">Test your connection before you leave</h2>
-    <p><strong>Remote unlock is off by default.</strong> If you want to sign in from your iPhone while your Mac is locked, set it up before you go.</p>
-    <p>To enable it, end your session and turn on <strong>Allow remote unlock</strong> in Deskboi’s Mac settings.</p>
+    <p><strong>When you disconnect, Deskboi asks macOS to lock your Mac.</strong> To sign back in from your iPhone, you’ll need remote unlock. It’s off by default.</p>
+    <p>To enable it, end your session and sign in at your Mac. In Deskboi, open <strong>Settings</strong> and turn on <strong>Allow remote unlock</strong>.</p>
     <ol>
-      <li><strong>Switch to cellular.</strong> End any active session and turn off Wi-Fi on your iPhone while you’re still at your desk. Stay signed in to Deskboi on both devices.</li>
-      <li><strong>Connect from My Macs.</strong> If you enabled remote unlock, lock your Mac first and sign in from your iPhone. Move the pointer and type a few words in a blank note.</li>
-      <li><strong>Disconnect.</strong> If you unlocked the Mac remotely, look for <strong>Mac locked</strong> on your iPhone. If you can’t confirm it, check at your Mac. Turn Wi-Fi back on.</li>
+      <li><strong>Switch to cellular.</strong> End any active session. While you’re still at your desk, turn off Wi-Fi on your iPhone. Stay signed in to Deskboi on both devices.</li>
+      <li><strong>Connect from My Macs.</strong> If remote unlock is on, lock your Mac and sign in from your iPhone. Otherwise, sign in at the Mac first. Move the pointer and type a few words in a blank note.</li>
+      <li><strong>Disconnect.</strong> On your iPhone, tap the power button and confirm <strong>Disconnect now</strong>. Look for <strong>Mac locked</strong> in My Macs. If you can’t confirm it, check at your Mac. Turn Wi-Fi back on.</li>
     </ol>
     <p>Lock the Mac before leaving it unattended. <a href="/deskboi/privacy/#lock">How privacy and locking work →</a></p>
   </article>

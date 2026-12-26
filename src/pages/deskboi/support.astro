@@ -1,39 +1,39 @@
 ---
 import Deskboi from "../../layouts/Deskboi.astro";
-import { iphoneAction, iphoneLink, testFlightURL } from "../../deskboi";
+import { testFlightURL } from "../../deskboi";
 ---
-<Deskboi title="Support" description="Get help with TestFlight, find your Mac, set up Touch ID or troubleshoot a connection.">
+<Deskboi title="Support" description="Get help with TestFlight, find your Mac, set up remote unlock or troubleshoot a connection.">
   <article>
     <p class="eyebrow">Support</p>
     <h1>Need a hand?</h1>
-    <h2 id="testflight">Install the iPhone beta</h2>
-    {!testFlightURL && <>
-      <p>Only invited internal testers can install Deskboi right now. <a href={iphoneLink}>{iphoneAction}</a></p>
-      <p><strong>Already have an invitation?</strong> Follow these steps on your iPhone.</p>
-    </>}
-    <ol>
-      <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">Apple’s TestFlight</a> on your iPhone with iOS 27.1 or later.</li>
-      <li>{testFlightURL ? <a href={iphoneLink}>{iphoneAction}</a> : <>Open your invitation and tap <strong>View in TestFlight</strong>.</>}</li>
-      <li>Tap <strong>Accept</strong>, then <strong>Install</strong>. Open Deskboi and choose <strong>My Macs → Settings → Try the controls</strong> to practice.</li>
-    </ol>
+    <h2 id="testflight">iPhone beta</h2>
+    {testFlightURL ? (
+      <ol>
+        <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">Apple’s TestFlight</a> on your iPhone with iOS 27.1 or later.</li>
+        <li><a href={testFlightURL}>Join on TestFlight</a> and tap <strong>Install</strong>.</li>
+        <li>Open Deskboi and choose <strong>My Macs → Settings → Try the controls</strong> to practice.</li>
+      </ol>
+    ) : <p>Beta enrollment closed</p>}
     <h2>Connect to your Mac</h2>
     <p>First time? <a href="/deskboi/mac/">Set up your Mac</a> or <a href="/deskboi/mac/#before-you-leave">test your connection before you leave</a>.</p>
     <details open id="find-mac"><summary>I can’t find my Mac</summary>
       <ol>
-        <li>Update both Deskboi apps while you’re at the Mac. A phone using the new sign-in method can’t find an older Mac. An older phone may still show an updated Mac but won’t connect.</li>
-        <li>In Deskboi on both devices, check <strong>Settings → Tailscale in Deskboi</strong>. Sign in to the same network. Your network administrator may need to approve the two Deskboi devices.</li>
+        <li>While you’re at your desk, update Deskboi on the Mac first, then on your iPhone. A phone using the new sign-in method can’t find an older Mac. An older phone may still show an updated Mac but won’t connect.</li>
+        <li>In Deskboi on both devices, check <strong>Settings → Tailscale in Deskboi</strong>. Sign in to the same network. Each app registers its own device, even if you already use Tailscale separately.</li>
+        <li>If an administrator manages your Tailscale network, ask them to check that both Deskboi devices are approved and that the iPhone can reach the Mac on TCP port 49762 within Tailscale. Never forward this port on your router.</li>
         <li>Keep the Mac plugged in and signed in. Turn on <strong>Allow remote access</strong> in Deskboi, then pull down to refresh <strong>My Macs</strong> on the iPhone.</li>
-        <li>When changing from the old connection method, approve the iPhone again at the Mac. Compare both screens before you click <strong>Allow this iPhone</strong>.</li>
+        <li>When changing from the old connection method, approve the iPhone again at the Mac. Compare both screens before you click <strong>Allow this iPhone</strong>. You may need to set up remote unlock again.</li>
       </ol>
     </details>
     <details><summary>I can see the desktop but can’t click</summary>
       <p>On the Mac, check Deskboi has Accessibility permission in System Settings → Privacy &amp; Security.</p>
     </details>
-    <details><summary>Can I sign in with Touch ID?</summary>
-      <p>Approve your iPhone at the Mac first. In Deskboi on your Mac, turn on <strong>Allow remote unlock</strong> in Settings. On iPhone, go to <strong>My Macs → Settings → Unlock settings</strong> for that Mac. Follow the prompts to save your password with Touch ID. Try it at your desk before leaving. After a restart, sign in at the Mac first.</p>
+    <details><summary>Can I sign in with Face ID or Touch ID?</summary>
+      <p>Approve your iPhone at the Mac, then end the session. Sign in at your Mac and open Deskboi. Turn on <strong>Allow remote unlock</strong> in Settings. On iPhone, go to <strong>My Macs → Settings → Unlock settings</strong> for that Mac. Follow the prompts to save your Mac password for use with Face ID or Touch ID. Try it at your desk before leaving. After a restart, sign in at the Mac first.</p>
     </details>
-    <details><summary>How do I uncover my Mac’s display?</summary>
-      <p>On your Mac, choose <strong>Use this Mac</strong> to end remote control and show your desktop. Private Duo can keep the display covered after you disconnect if the Mac is still unlocked. <a href="/deskboi/privacy/#lock">Check the lock status</a> before you leave.</p>
+    <details id="desk-lock"><summary>How do I return to my Mac at the desk?</summary>
+      <p>At your Mac, choose <strong>Use this Mac</strong> to end phone control. Sign in at the Mac to continue. Remote access stays on.</p>
+      <p>If macOS hasn’t confirmed the lock, Deskboi keeps the displays covered and blocks new connections. Press <strong>Control–Command–Q</strong> at the Mac to lock it, then sign in. <a href="/deskboi/privacy/#lock">How locking works</a></p>
     </details>
     <details><summary>How do I finish a Mac update?</summary>
       <p>End any active or paused session and return control at your desk. Deskboi waits until it’s safe to restart. If a download fails, the installed app stays in place. Choose <strong>Check for Updates…</strong> in the Mac menu bar to retry on supported builds.</p>
