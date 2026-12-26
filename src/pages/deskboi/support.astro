@@ -20,16 +20,17 @@ import { iphoneAction, iphoneLink, testFlightURL } from "../../deskboi";
     <p>First time? <a href="/deskboi/mac/">Set up your Mac</a> or <a href="/deskboi/mac/#before-you-leave">test your connection before you leave</a>.</p>
     <details open id="find-mac"><summary>I can’t find my Mac</summary>
       <ol>
-        <li>Check that Tailscale says <strong>Connected</strong> on both devices.</li>
-        <li>Keep your Mac plugged in and signed in. In Deskboi, turn on <strong>Allow remote access</strong>. Under <strong>Devices</strong>, turn on <strong>Show this Mac in My Macs</strong>.</li>
-        <li>Check that both devices use the same Apple Account with iCloud Passwords &amp; Keychain turned on. Tap <strong>Check again</strong> on your iPhone.</li>
+        <li>Update both Deskboi apps while you’re at the Mac. A phone using the new sign-in method can’t find an older Mac. An older phone may still show an updated Mac but won’t connect.</li>
+        <li>In Deskboi on both devices, check <strong>Settings → Tailscale in Deskboi</strong>. Sign in to the same network. Your network administrator may need to approve the two Deskboi devices.</li>
+        <li>Keep the Mac plugged in and signed in. Turn on <strong>Allow remote access</strong> in Deskboi, then pull down to refresh <strong>My Macs</strong> on the iPhone.</li>
+        <li>When changing from the old connection method, approve the iPhone again at the Mac. Compare both screens before you click <strong>Allow this iPhone</strong>.</li>
       </ol>
     </details>
     <details><summary>I can see the desktop but can’t click</summary>
-      <p>On the Mac, check Deskboi has Accessibility permission in System Settings → Privacy &amp; Security. In Deskboi, check that View only is off.</p>
+      <p>On the Mac, check Deskboi has Accessibility permission in System Settings → Privacy &amp; Security.</p>
     </details>
     <details><summary>Can I sign in with Touch ID?</summary>
-      <p>Approve your iPhone at the Mac first. In Deskboi on your Mac, turn on <strong>Allow remote unlock</strong> in Settings. Leave <strong>View only</strong> and <strong>Show the desktop at your desk</strong> off. On iPhone, go to <strong>My Macs → Settings → Unlock settings</strong> for that Mac. Follow the prompts to save your password with Touch ID. Try it at your desk before leaving. After a restart, sign in at the Mac first.</p>
+      <p>Approve your iPhone at the Mac first. In Deskboi on your Mac, turn on <strong>Allow remote unlock</strong> in Settings. On iPhone, go to <strong>My Macs → Settings → Unlock settings</strong> for that Mac. Follow the prompts to save your password with Touch ID. Try it at your desk before leaving. After a restart, sign in at the Mac first.</p>
     </details>
     <details><summary>How do I uncover my Mac’s display?</summary>
       <p>On your Mac, choose <strong>Use this Mac</strong> to end remote control and show your desktop. Private Duo can keep the display covered after you disconnect if the Mac is still unlocked. <a href="/deskboi/privacy/#lock">Check the lock status</a> before you leave.</p>
@@ -40,6 +41,6 @@ import { iphoneAction, iphoneLink, testFlightURL } from "../../deskboi";
     <h2>Report a problem</h2>
     <p>Open TestFlight, select Deskboi and tap <strong>Send Beta Feedback</strong>. Tell us what you tried and what happened. Remove private details from screenshots.</p>
     <h2>Still stuck?</h2>
-    <p><a href="mailto:caijie96@gmail.com?subject=Deskboi%20support">Email Deskboi support</a> with your macOS and iOS versions and what happened. Leave out passwords, pairing codes and private screen contents.</p>
+    <p><a href="mailto:caijie96@gmail.com?subject=Deskboi%20support">Email Deskboi support</a> with your macOS and iOS versions and what happened. Leave out passwords, sign-in links, approval values and private screen contents.</p>
   </article>
 </Deskboi>
