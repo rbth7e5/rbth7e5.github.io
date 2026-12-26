@@ -5,16 +5,20 @@ import Deskboi from "../../layouts/Deskboi.astro";
   <article>
     <h1>Your <em>privacy.</em></h1>
     <h2 id="lock">What can someone at your desk see?</h2>
-    <p>Private Duo covers your desk displays while you work. Someone at the Mac can still take control, and system prompts may appear above the cover. If you turn on <strong>Show the desktop at your desk</strong>, people there can see your session.</p>
+    <p>Private Duo covers your desk displays while you work. Someone at the Mac can still take control, and system prompts may appear above the cover.</p>
     <h2>Is your Mac locked when you disconnect?</h2>
     <p>A covered Mac can still be unlocked. Lock your Mac before you leave. If it was already unlocked when you connected, it can stay unlocked behind the cover.</p>
     <p>If you unlock your Mac through Deskboi, the app asks macOS to lock again when you disconnect. Look for <strong>Mac locked</strong> on your iPhone. If you can’t confirm the lock, check at the Mac.</p>
+    <h2 id="network">What does Tailscale see?</h2>
+    <p>When you choose <strong>Sign in with Tailscale</strong> in Deskboi, your browser opens Tailscale’s sign-in page. Tailscale and your sign-in provider handle authentication. Each Deskboi app registers a separate device on the network you select. This leaves any existing Tailscale app and its network settings alone.</p>
+    <p>Tailscale associates your account with device identifiers, public keys, network addresses, software versions and connection information such as times and traffic volumes. It uses this information to connect devices and operate the network. Your network administrator can see registered devices and may enable additional logging. See <a href="https://tailscale.com/legal/privacy-policy">Tailscale’s privacy policy</a> for details.</p>
+    <p><strong>My Macs</strong> uses the selected network’s device list to find Macs. Other devices with network access to the Deskboi service can request the Mac’s display name. Opening a desktop requires approval on the Mac. Approve only a request you started and only when both screens match.</p>
     <h2>What does Deskboi store?</h2>
     <p><strong>Connection history is off by default.</strong> If you turn it on, your iPhone keeps up to 200 connection results for up to 30 days. Deskboi doesn’t upload them automatically. You choose whether to export a summary and who receives it. Turning history off in <strong>Settings → Connection summary</strong> erases the results on your phone. Exported copies are separate.</p>
-    <p><strong>My Macs</strong> uses iCloud Keychain to sync a random Mac identifier, your Mac’s name, its Tailscale address and a discovery key across your devices. Approved phone keys stay in your Mac’s Keychain. Remove a phone in <strong>Devices</strong> to revoke access.</p>
+    <p>Each device keeps its Deskboi sign-in keys and trusted device records in its local Keychain. This connection method does not sync discovery records through iCloud. On the Mac, go to <strong>Devices → Trusted iPhones → Remove access</strong> to revoke a phone. In iPhone Settings inside Deskboi, choose <strong>Forget this Mac</strong> to remove the saved approval and unlock key on that phone.</p>
     <p>If you save your password for <strong>remote unlock</strong>, your Mac keeps an encrypted copy in its local Keychain. Your iPhone holds a device-only key protected by Touch ID.</p>
     <h2>How does your screen reach your iPhone?</h2>
-    <p>Deskboi sends your Mac’s screen to your iPhone and returns your input over an authenticated connection through <a href="https://tailscale.com/privacy-policy">Tailscale</a>. Screen Recording lets the Mac app share the display. Accessibility lets it click and type for you.</p>
+    <p>Deskboi encrypts your screen and input between the Mac and iPhone. Even when Tailscale relays the connection, it cannot read that content. The Deskboi developer doesn’t receive your screen or keystrokes. Screen Recording lets the Mac app share the display. Accessibility lets it click and type for you.</p>
     <h2>Testing on iPhone</h2>
     <p><a href="https://testflight.apple.com/">Apple’s TestFlight</a> shares beta usage and crash information with the developer, along with feedback and screenshots you choose to send. Check screenshots for private information first.</p>
     <h2>Downloads and support</h2>
