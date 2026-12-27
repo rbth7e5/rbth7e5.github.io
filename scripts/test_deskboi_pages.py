@@ -10,6 +10,10 @@ ROOTS = {"en": "/deskboi/", "zh-Hans": "/deskboi/zh-hans/"}
 PAGES = ("", "mac/", "support/", "privacy/")
 
 
+def explicit(locale, page):
+    return ROOTS[locale] + (page or ("?lang=en" if locale == "en" else ""))
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -43,14 +47,17 @@ class DeskboiPages(unittest.TestCase):
                 with self.subTest(lang=lang, name=name):
                     page = pages[root + name]
                     self.assertEqual(page.lang, lang)
-                    self.assertEqual(page.switch, (other, ROOTS[other] + name))
+                    self.assertEqual(page.switch, (other, explicit(other, name)))
+                    self.assertEqual(page.alternates["x-default"], SITE + ROOTS["en"] + name)
                     self.assertEqual(page.canonical, SITE + root + name)
-                    for locale, prefix in ROOTS.items():
-                        self.assertEqual(page.alternates[locale], SITE + prefix + name)
+                    for locale in ROOTS:
+                        self.assertEqual(page.alternates[locale], SITE + explicit(locale, name))
                     for href in page.links:
                         if href.startswith("/") and href != page.switch[1]:
                             url = urlsplit(href)
                             self.assertEqual(pages[url.path].lang, lang)
+                            if url.path == "/deskboi/":
+                                self.assertEqual(url.query, "lang=en")
                             if url.fragment:
                                 self.assertIn(url.fragment, pages[url.path].ids)
                     joins = [url for url in page.links if "testflight.apple.com/join/" in url]

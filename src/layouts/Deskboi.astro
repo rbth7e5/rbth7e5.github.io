@@ -16,16 +16,53 @@ const links = [
   [zh ? "隐私" : "Privacy", "privacy"],
 ];
 const alternate = zh ? "en" : "zh-Hans";
+// The bare homepage is the marketing URL. English navigation must stay
+// explicit even when the visitor cannot save a preference.
+const english = page ? enRoot + page : enRoot + "?lang=en";
+const home = zh ? zhRoot : enRoot + "?lang=en";
 ---
 <!doctype html>
 <html lang={zh ? "zh-Hans" : "en"}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script is:inline data-deskboi-language>
+    (() => {
+      const key = "deskboi.language";
+      const url = new URL(location.href);
+      // All other URLs already specify a language. Never bounce deep links
+      // from the apps, shared links or an explicit English homepage.
+      if (url.pathname === "/deskboi/" && url.searchParams.get("lang") !== "en") {
+        let preferred;
+        try { preferred = localStorage.getItem(key); } catch {}
+        if (preferred !== "en" && preferred !== "zh-Hans") {
+          try {
+            const locale = new Intl.Locale(navigator.languages?.[0] || navigator.language).maximize();
+            if (locale.language === "zh" && locale.script === "Hans") preferred = "zh-Hans";
+          } catch {} // Retain the static English page for unknown locales.
+        }
+        if (preferred === "zh-Hans") {
+          url.pathname = "/deskboi/zh-hans/";
+          location.replace(url.href);
+          return;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const link = document.querySelector("a.language");
+        const syncAnchor = () => { link.hash = location.hash; };
+        syncAnchor();
+        window.addEventListener("hashchange", syncAnchor);
+        link.addEventListener("click", () => {
+          try { localStorage.setItem(key, link.hreflang); } catch {}
+        });
+      });
+    })();
+  </script>
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="en" href={new URL(enRoot + page, canonical)} />
+  <link rel="alternate" hreflang="en" href={new URL(english, canonical)} />
   <link rel="alternate" hreflang="zh-Hans" href={new URL(zhRoot + page, canonical)} />
   <link rel="alternate" hreflang="x-default" href={new URL(enRoot + page, canonical)} />
   <meta property="og:type" content="website" />
@@ -39,13 +76,13 @@ const alternate = zh ? "en" : "zh-Hans";
 </head>
 <body>
   <header>
-    <a class="brand" href={root}><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
+    <a class="brand" href={home}><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
     <nav aria-label="Deskboi">
       {links.map(([label,path]) => <a href={`${root}${path}/`} aria-current={page === `${path}/` ? 'page' : undefined}>{label}</a>)}
-      <a class="language" lang={alternate} hreflang={alternate} href={(zh ? enRoot : zhRoot) + page}>{zh ? "English" : "简体中文"}</a>
+      <a class="language" lang={alternate} hreflang={alternate} href={zh ? english : zhRoot + page}>{zh ? "English" : "简体中文"}</a>
     </nav>
   </header>
   <main><slot /></main>
-  <footer><a href={root}>Deskboi</a><a href={root + "support/"}>{zh ? "获取帮助" : "Get help"} →</a></footer>
+  <footer><a href={home}>Deskboi</a><a href={root + "support/"}>{zh ? "获取帮助" : "Get help"} →</a></footer>
 </body>
 </html>
