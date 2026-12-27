@@ -1,0 +1,37 @@
+---
+const { zh = false } = Astro.props;
+---
+<div class="analytics">
+  <button hidden id="analytics-settings">{zh ? "网站分析设置" : "Analytics settings"}</button>
+  <aside hidden id="analytics-choice" aria-labelledby="analytics-message">
+    <p id="analytics-message">
+      {zh ? "允许本站和个人主页使用 Google Analytics Cookie 统计访问来源、浏览量和点击次数吗？拒绝后所有功能仍可使用。" :
+        "Allow Google Analytics cookies on this portfolio and Deskboi to measure referrals, page views and clicks? Everything works if you decline."}
+      <a href={zh ? "/deskboi/zh-hans/privacy/#analytics" : "/deskboi/privacy/#analytics"}>{zh ? "了解详情" : "Details"}</a>
+    </p>
+    <div>
+      <button id="analytics-no">{zh ? "拒绝" : "Decline"}</button>
+      <button id="analytics-yes">{zh ? "允许" : "Allow"}</button>
+    </div>
+  </aside>
+</div>
+<script>
+  import "../analytics.js";
+</script>
+<style>
+  .analytics { position: relative; z-index: 110; text-align: center; font: 14px/1.45 system-ui, sans-serif; }
+  button { cursor:pointer; font:inherit; color:inherit; background:transparent; }
+  #analytics-settings { margin-bottom: 20px; border: 0; text-decoration: underline; }
+  aside {
+    position:fixed; inset:auto 0 0; margin:auto; max-width: 850px;
+    background:white; color:#142127; border:1px solid #cadad9;
+    border-radius:16px 16px 0 0; padding:16px 20px max(16px, env(safe-area-inset-bottom));
+    box-shadow:0 0 24px #132c301a; text-align:left; max-height:45vh; overflow:auto;
+  }
+  aside:not([hidden]) { display:flex; align-items:center; gap:12px 20px; flex-wrap: wrap; }
+  aside p { margin:0; flex:1 1 340px; color:inherit; }
+  aside div { display:flex; gap:10px; }
+  aside button { color:#006f68; border:1px solid; border-radius:24px; min-width:92px; min-height:42px; }
+  aside a, aside button:hover { color:#006f68; text-decoration:underline; }
+  :global(body:has(#analytics-choice:not([hidden]))) { padding-bottom: min(45vh, 210px); }
+</style>

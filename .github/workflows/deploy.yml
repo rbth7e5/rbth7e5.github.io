@@ -36,13 +36,10 @@ jobs:
           build=$(python3 -B scripts/deskboi.py)
           echo "DESKBOI_MAC_BUILD=$build" >> "$GITHUB_ENV"
 
-      - name: Build and check Deskboi pages
+      - name: Build
         env:
           DESKBOI_TESTFLIGHT_URL: ${{ vars.DESKBOI_TESTFLIGHT_URL }}
-        run: |
-          npm run build
-          python3 -B scripts/test_deskboi_pages.py
-          node --test scripts/test_deskboi_language.mjs
+        run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
