@@ -11,34 +11,47 @@ import { testFlightURL } from "../../../deskboi";
       <ol>
         <li>在运行 iOS 27.1 或更新版本的 iPhone 上安装 <a href="https://apps.apple.com/app/testflight/id899247664">Apple 的 TestFlight</a>。</li>
         <li><a href={testFlightURL}>通过 TestFlight 加入测试</a>，然后轻点“安装”。</li>
-        <li>打开 Deskboi，选择 <strong>My Macs → Settings → Try the controls</strong>。不用连接 Mac 也能练习操作。</li>
+        <li>在“我的 Mac”中轻点齿轮图标打开<strong>设置</strong>，再选择<strong>帮助 → 练习操作</strong>。配对前就能练习。</li>
       </ol>
     ) : <p>测试名额暂未开放</p>}
-    <h2 id="typing">可以输入中文吗？</h2>
-    <p>目前 Mac 和 iPhone 版的界面都是英文。远程键盘按美式 Mac 键位发送按键，不能从 iPhone 直接输入或粘贴汉字。如果粘贴的内容里有汉字，整段文字都不会发送。</p>
+    <h2 id="typing">如何输入和粘贴中文？</h2>
+    <p>iPhone 版和 Mac 版均支持简体中文和英文。请先更新两端的 Deskboi。在 Mac 私密桌面上用“文本编辑”打开一份文稿，点按要输入文字的位置。</p>
+    <ul>
+      <li><strong>输入中文。</strong>在 iPhone 上切换到中文键盘。如果使用拼音，请输入拼音后轻点候选词。在 iPhone Duo 的笔记本模式下，轻点地球图标即可调出 iPhone 键盘。</li>
+      <li><strong>粘贴文字。</strong>轻点键盘上方的粘贴图标，可从 iPhone 粘贴纯文本。按 ⌘V 则使用 Mac 的剪贴板。</li>
+    </ul>
+    <p>每次最多发送 256 个字符。部分字符占用的空间较多，如果发送失败，请缩短文字后重试。锁定屏幕、密码栏以及不允许 Deskboi 替换所选文字的应用都不支持中文输入和粘贴。</p>
     <h2>连接 Mac</h2>
     <p>第一次使用？请先<a href="/deskboi/zh-hans/mac/">设置 Mac</a>，并在<a href="/deskboi/zh-hans/mac/#before-you-leave">出门前测试连接</a>。</p>
     <details open id="find-mac"><summary>找不到 Mac 怎么办？</summary>
       <ol>
-        <li>在 Mac 旁边先更新 Mac 版，再更新 iPhone 版。使用新登录方式的 iPhone 找不到旧版 Mac 客户端。旧版 iPhone 客户端可能看得到已更新的 Mac，但无法连接。</li>
-        <li>在两台设备的 Deskboi 中打开 <strong>Settings → Tailscale in Deskboi</strong>，确认已登录同一网络。即使已单独安装 Tailscale，两个应用仍会各自注册一台设备。</li>
+        <li>先更新 Mac 版，再更新 iPhone 版。让 Mac 接通电源并保持登录，在 Deskboi 中开启<strong>允许远程访问</strong>。</li>
+        <li>在 iPhone 版 Deskboi 中打开<strong>设置 → Tailscale</strong>，在 Mac 版中打开<strong>设置 → 内置 Tailscale</strong>。确认两端登录的是同一个网络。两个应用会各自注册一台设备。</li>
         <li>如有网络管理员，请对方确认两台 Deskboi 设备都已获批，且 iPhone 能在 Tailscale 网络内访问 Mac 的 TCP 端口 49762。请勿在路由器上转发此端口。</li>
-        <li>让 Mac 接通电源并保持登录，在 Deskboi 中打开 <strong>Allow remote access</strong>，然后在 iPhone 的 <strong>My Macs</strong> 中下拉刷新。</li>
-        <li>从旧连接方式升级后，请在 Mac 上重新批准 iPhone。核对两块屏幕上的内容再点 <strong>Allow this iPhone</strong>。你可能还需要重新设置远程解锁。</li>
+        <li>在“我的 Mac”中下拉刷新。配对后，这里只显示已保存的 Mac。轻点 <strong>+</strong> 可查找其他 Mac。如果已忘记最后一台 Mac，请轻点<strong>添加 Mac</strong>。</li>
+        <li>如果看到<strong>需要批准</strong>，请轻点<strong>配对 Mac</strong>。如果配对码已过期，请轻点<strong>重新尝试配对</strong>。<a href="/deskboi/zh-hans/mac/#pair">核对新的配对码再批准请求。</a></li>
       </ol>
     </details>
     <details><summary>能看到桌面，但点不动怎么办？</summary>
       <p>在 Mac 上打开“系统设置 → 隐私与安全性 → 辅助功能”，确认已允许 Deskboi 控制电脑。</p>
     </details>
     <details><summary>能用面容 ID 或触控 ID 登录吗？</summary>
-      <p>在 Mac 上批准 iPhone 后结束会话。登录 Mac，打开 Deskboi，在 Settings 中开启 <strong>Allow remote unlock</strong>。在 iPhone 上选择这台 Mac 的 <strong>My Macs → Settings → Unlock settings</strong>，按提示保存 Mac 密码，以便使用面容 ID 或触控 ID。出门前请在 Mac 旁边试一次。Mac 重启后需先在本机登录。</p>
+      <ol>
+        <li>配对 iPhone 后结束会话，在 Mac 上登录。打开 Deskboi 的<strong>设置</strong>，开启<strong>允许远程解锁</strong>。</li>
+        <li>锁定 Mac，在 iPhone 的“我的 Mac”中选择这台 Mac，输入 Mac 登录密码。</li>
+        <li>先开启<strong>下次使用面容 ID</strong>或<strong>下次使用触控 ID</strong>，再轻点<strong>解锁</strong>。看到<strong>密码已保存</strong>后，请在 Mac 旁边试一次。Mac 重启后需先在本机登录。</li>
+      </ol>
+    </details>
+    <details><summary>修改了 Mac 登录密码怎么办？</summary>
+      <p>在“我的 Mac”中找到已锁定的 Mac，选择<strong>使用密码登录</strong>。输入新密码，开启<strong>更新已存密码</strong>，再轻点<strong>解锁</strong>。</p>
+      <a href="/deskboi/zh-hans/privacy/#access">移除已存密码或撤销访问权限 →</a>
     </details>
     <details id="desk-lock"><summary>回到桌前，怎么恢复本机操作？</summary>
-      <p>在 Mac 上选择 <strong>Use this Mac</strong>（使用这台 Mac），结束手机控制，然后在 Mac 上登录。远程访问仍然开启。</p>
+      <p>在 Mac 上选择<strong>使用这台 Mac</strong>，结束手机控制，然后在 Mac 上登录。远程访问仍然开启。</p>
       <p>如果 macOS 尚未确认锁定，Deskboi 会继续遮住屏幕并阻止新连接。请在 Mac 上按 <strong>Control–Command–Q</strong> 锁定屏幕，再重新登录。<a href="/deskboi/zh-hans/privacy/#lock">了解锁定机制</a></p>
     </details>
     <details><summary>如何完成 Mac 版更新？</summary>
-      <p>结束正在进行或已暂停的会话，回到桌前恢复本机控制。Deskboi 会等到可以安全重启应用时再更新。如果下载失败，原有版本会保留。支持自动更新的版本可从 Mac 菜单栏选择 <strong>Check for Updates…</strong> 重试。</p>
+      <p>结束正在进行或已暂停的会话，回到桌前恢复本机控制。Deskboi 会等到可以安全重启应用时再更新。如果下载失败，原有版本会保留。支持自动更新的版本可从 Mac 菜单栏选择<strong>检查更新…</strong>重试。</p>
     </details>
     <h2>反馈问题</h2>
     <p>打开 TestFlight，选择 Deskboi，轻点“发送 Beta 版反馈”（Send Beta Feedback）。请说明你做了什么、遇到了什么问题。发送截图前请移除私人信息。</p>
