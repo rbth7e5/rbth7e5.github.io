@@ -30,4 +30,4 @@ Use `/deskboi/` for the marketing URL. It prefers a manual language choice saved
 
 Setup, support and privacy pages always honor their URL. The apps link to the matching language, even when the browser prefers another one. Publish both language versions before shipping app links. Keep the two sets of instructions in sync. They share one Mac release and TestFlight invitation.
 
-After `npm run build`, run `python3 -B scripts/test_deskboi_pages.py` with the same release variables to check navigation, anchors and downloads. Run `node --test scripts/test_deskboi_language.mjs` to check language selection and switching.
+Deployment checks both languages before uploading the site. To run the same checks locally after `npm run build`, run `python3 -B scripts/test_deskboi_pages.py` with the same release variables to check navigation, anchors and downloads. Run `node --test scripts/test_deskboi_language.mjs` to check language selection and switching.
