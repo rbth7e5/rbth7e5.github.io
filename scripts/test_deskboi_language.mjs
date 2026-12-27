@@ -22,7 +22,7 @@ function visit(path, languages, preferences = new Map()) {
   location.replace = url => { redirect = url; };
   runInNewContext(script, {
     URL, location, navigator: { languages, language: languages[0] },
-    document: { addEventListener, querySelector: selector => selector === "a.language" && link },
+    document: { documentElement: { dataset: {} }, addEventListener, querySelector: selector => selector === "a.language" && link },
     window: { addEventListener },
     localStorage: {
       getItem: key => preferences.get(key),
