@@ -1,13 +1,13 @@
 ---
 import Deskboi from "../../layouts/Deskboi.astro";
-import { macBuild, testFlightURL } from "../../deskboi";
+import { macBuild, macDownload, testFlightURL } from "../../deskboi";
 ---
 <Deskboi title="Set up your Mac" description="See what you need to connect your iPhone to your Mac and test remote access before you leave.">
   <article>
     <p class="eyebrow">Mac setup</p>
     <h1>Set up <em>your Mac.</em></h1>
     {macBuild ? <>
-      <a class="action" href={`https://github.com/rbth7e5/rbth7e5.github.io/releases/download/deskboi-mac-${macBuild}/Deskboi-${macBuild}.zip`}>Download for Mac <span aria-hidden="true">↓</span></a>
+      <a class="action" href={macDownload}>Download for Mac <span aria-hidden="true">↓</span></a>
       <p class="note">macOS 26 or later · Build {macBuild} · ZIP via GitHub</p>
       <p>Open the ZIP, move Deskboi to Applications and open it. On your iPhone? AirDrop this page to your Mac.</p>
     </> : <p class="lead">The Mac download is currently unavailable.</p>}

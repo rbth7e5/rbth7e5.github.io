@@ -5,33 +5,47 @@ import "../styles/deskboi.css";
 const { title, description } = Astro.props;
 const pageTitle = `Deskboi — ${title}`;
 const canonical = new URL(Astro.url.pathname, "https://chencaijie.com");
-const links = [["Mac setup","mac"], ["Support","support"], ["Privacy","privacy"]];
+const enRoot = "/deskboi/";
+const zhRoot = "/deskboi/zh-hans/";
+const zh = canonical.pathname.startsWith(zhRoot);
+const root = zh ? zhRoot : enRoot;
+const page = canonical.pathname.slice(root.length);
+const links = [
+  [zh ? "Mac 设置" : "Mac setup", "mac"],
+  [zh ? "帮助" : "Support", "support"],
+  [zh ? "隐私" : "Privacy", "privacy"],
+];
+const alternate = zh ? "en" : "zh-Hans";
 ---
 <!doctype html>
-<html lang="en">
+<html lang={zh ? "zh-Hans" : "en"}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={new URL(enRoot + page, canonical)} />
+  <link rel="alternate" hreflang="zh-Hans" href={new URL(zhRoot + page, canonical)} />
+  <link rel="alternate" hreflang="x-default" href={new URL(enRoot + page, canonical)} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(icon.src, canonical)} />
-  <meta property="og:image:alt" content="Deskboi app icon" />
+  <meta property="og:image:alt" content={zh ? "Deskboi 应用图标" : "Deskboi app icon"} />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href={icon.src} />
 </head>
 <body>
   <header>
-    <a class="brand" href="/deskboi/"><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
+    <a class="brand" href={root}><Image src={icon} width={72} height={72} alt="" loading="eager" />Deskboi</a>
     <nav aria-label="Deskboi">
-      {links.map(([label,path]) => <a href={`/deskboi/${path}/`} aria-current={Astro.url.pathname === `/deskboi/${path}/` ? 'page' : undefined}>{label}</a>)}
+      {links.map(([label,path]) => <a href={`${root}${path}/`} aria-current={page === `${path}/` ? 'page' : undefined}>{label}</a>)}
+      <a class="language" lang={alternate} hreflang={alternate} href={(zh ? enRoot : zhRoot) + page}>{zh ? "English" : "简体中文"}</a>
     </nav>
   </header>
   <main><slot /></main>
-  <footer><a href="/deskboi/">Deskboi</a><a href="/deskboi/support/">Get help →</a></footer>
+  <footer><a href={root}>Deskboi</a><a href={root + "support/"}>{zh ? "获取帮助" : "Get help"} →</a></footer>
 </body>
 </html>

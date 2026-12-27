@@ -1,0 +1,43 @@
+---
+import Deskboi from "../../../layouts/Deskboi.astro";
+import { macBuild, macDownload, testFlightURL } from "../../../deskboi";
+---
+<Deskboi title="设置 Mac" description="下载 Mac 版 Deskboi，了解如何配对 iPhone、设置权限，以及出门前如何用蜂窝网络测试连接。">
+  <article>
+    <p class="eyebrow">首次连接</p>
+    <h1>设置你的 <em>Mac</em></h1>
+    {macBuild ? <>
+      <a class="action" href={macDownload}>下载 Mac 版 <span aria-hidden="true">↓</span></a>
+      <p class="note">macOS 26 或更新版本 · 构建版本 {macBuild} · ZIP 文件由 GitHub 提供</p>
+      <p>解压 ZIP 文件，将 Deskboi 移到“应用程序”文件夹后打开。如果你正在用 iPhone 浏览，可以通过“隔空投送”将本页发到 Mac。</p>
+    </> : <p class="lead">Mac 版暂时无法下载。</p>}
+    {testFlightURL ? (
+      <a class={macBuild ? undefined : "action"} href={testFlightURL}>通过 TestFlight 加入测试</a>
+    ) : <p class="note">测试名额暂未开放</p>}
+
+    <h2 id="requirements">需要准备什么？</h2>
+    <ul>
+      <li><strong>运行 iOS 27.1 或更新版本的 iPhone。</strong>普通 iPhone 也能用。将 iPhone Duo 横向半折时，键盘会显示在桌面下方。应用界面为英文，<a href="/deskboi/zh-hans/support/#typing">中文输入有限制</a>。</li>
+      <li><strong>运行 macOS 26 或更新版本的 Mac。</strong>请接通电源并保持登录。合上 MacBook 使用时，需要连接已通电的外接显示器。</li>
+      <li><strong>Tailscale 账号。</strong>两个版本的 Deskboi 都内置了 Tailscale，无需另行安装。已有的独立 Tailscale 应用可以继续连接其他网络。<a href="/deskboi/zh-hans/privacy/#network">Tailscale 能看到什么？</a></li>
+    </ul>
+
+    <h2>第一次连接</h2>
+    <ol>
+      <li><strong>在 Mac 旁边操作。</strong>两台设备都要安装 Deskboi。升级时先更新 Mac 版。两台设备可以使用不同的 Apple 账户。</li>
+      <li>分别在两个应用里选 <strong>Sign in with Tailscale</strong>，在浏览器中选择同一个网络。每个应用都会在该网络中注册一台设备。如果网络需要审批，请等管理员批准两台设备。</li>
+      <li>在 Mac 上按提示授予“屏幕录制”和“辅助功能”权限，打开 <strong>Allow remote access</strong>（允许远程访问）。无需开启 macOS 的“屏幕共享”。</li>
+      <li>在 iPhone 的 <strong>My Macs</strong> 中轻点你的 Mac，解锁 iPhone，核对两块屏幕上的字母和数字。只有在请求由你发起且两边显示一致时，才在 Mac 上点 <strong>Allow this iPhone</strong>（允许这台 iPhone）。</li>
+    </ol>
+    <a href="/deskboi/zh-hans/support/#find-mac">找不到 Mac？查看排查步骤 →</a>
+    <h2 id="before-you-leave">出门前测试连接</h2>
+    <p><strong>断开连接时，Deskboi 会请求 macOS 锁定 Mac。</strong>如果想从 iPhone 重新登录，需要启用远程解锁。此功能默认关闭。</p>
+    <p>要启用它，请先结束会话，在 Mac 上登录，然后打开 Deskboi 的 <strong>Settings</strong>（设置），开启 <strong>Allow remote unlock</strong>（允许远程解锁）。</p>
+    <ol>
+      <li><strong>切换到蜂窝网络。</strong>在 Mac 旁边结束现有会话，关闭 iPhone 的无线局域网。两台设备上的 Deskboi 都要保持登录。</li>
+      <li><strong>从 My Macs 连接。</strong>如果已开启远程解锁，请先锁定 Mac，再从 iPhone 登录。否则先在 Mac 上登录。移动指针，打开空白备忘录，试着输入几个英文字母。</li>
+      <li><strong>断开连接。</strong>轻点 iPhone 上的电源按钮，选择 <strong>Disconnect now</strong>（立即断开）。确认 My Macs 显示 <strong>Mac locked</strong>（Mac 已锁定）。如果无法确认，请到 Mac 上检查。最后重新打开无线局域网。</li>
+    </ol>
+    <p>离开前务必锁定 Mac。<a href="/deskboi/zh-hans/privacy/#lock">了解屏幕遮挡和锁定的区别 →</a></p>
+  </article>
+</Deskboi>

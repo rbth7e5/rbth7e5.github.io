@@ -1,0 +1,60 @@
+---
+import Deskboi from "../../../layouts/Deskboi.astro";
+import { macBuild, testFlightURL } from "../../../deskboi";
+---
+<Deskboi title="用 iPhone 远程操作 Mac" description="在外面也能查看编译进度、回复编程助手，或接着编辑 Mac 上的文档。配对后，轻点 Mac 名称就能连接，桌面自动适应手机屏幕。">
+  <section class="hero">
+    <div>
+      <h1>把 Mac<br/><em>装进口袋。</em></h1>
+      <p class="lead">出门后想看看代码编译好了没？拿出 iPhone 就能操作家里的 Mac，回复编程助手，或接着改刚才那份文档。桌面会自动适应手机屏幕。</p>
+      <div class="actions">
+        {testFlightURL ? <a class="action" href={testFlightURL}>通过 TestFlight 加入测试</a> : <span>测试名额暂未开放</span>}
+        {macBuild && <a href="/deskboi/zh-hans/mac/">下载 Mac 版 <span aria-hidden="true">→</span></a>}
+      </div>
+      {testFlightURL && <p class="note"><a href="/deskboi/zh-hans/support/#testflight">如何通过 TestFlight 安装</a></p>}
+      {!macBuild && <p class="note">Mac 版暂时无法下载。</p>}
+      <p class="requirements">需要 iOS 27.1 或更新版本 <a href="/deskboi/zh-hans/mac/#requirements">Mac 和 Tailscale 要求</a></p>
+      <p class="note">目前应用界面为英文。<a href="/deskboi/zh-hans/support/#typing">了解中文输入限制</a></p>
+    </div>
+    <img class="art" src="/images/deskboi.svg" alt="展开的 iPhone Duo 上显示 Mac 已完成编译" width="620" height="530" />
+  </section>
+
+  <section class="simplicity">
+    <h2>配对一次，<br/><em>下次轻点就能连。</em></h2>
+    <p>在两台设备的 Deskboi 里登录同一个 Tailscale 网络，在 Mac 上批准这台 iPhone。以后轻点 Mac 的名称即可连接，不用记 IP 地址，也不用注册 Deskboi 账号。</p>
+  </section>
+
+  <section class="readiness" aria-labelledby="readiness-title">
+    <div>
+      <h2 id="readiness-title">出门前，先试试能不能连上。</h2>
+      <p>趁你还在 Mac 旁边，用手机的蜂窝网络连一次，试试点击和打字。如果希望在 Mac 锁定后也能远程登录，请提前开启远程解锁并试用一次。</p>
+      <a href="/deskboi/zh-hans/mac/#before-you-leave">如何测试连接 <span aria-hidden="true">→</span></a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="currentColor" />
+        <path d="m14 24 7 7 14-15" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <figcaption>
+        <span>在 iPhone 上断开连接后</span>
+        <strong>请确认 My Macs 显示“Mac locked”（Mac 已锁定）。</strong>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="features" aria-label="使用 Deskboi">
+    <div>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" rx="4"/><path d="M13 26h6M12 9l4 12 2-6 5-2z"/></svg>
+      <h2>整个屏幕都是触控板。</h2>
+      <p>在 iPhone 上滑动手指移动指针，轻点就能在指针所在的位置点击。把 iPhone Duo 横向半折成笔记本形态，键盘就会移到桌面下方。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4m-9 8 2 2 5-5"/></svg>
+      <h2>远程操作时遮住 Mac 屏幕。</h2>
+      <p>在私密会话中，Deskboi 会遮住 Mac 本机显示器上的桌面。<a href="/deskboi/zh-hans/privacy/#lock">坐在 Mac 前的人还能看到什么？</a></p>
+    </div>
+  </section>
+  {testFlightURL && <div class="closing">
+    <a class="action" href={testFlightURL}>通过 TestFlight 加入测试</a>
+  </div>}
+</Deskboi>
