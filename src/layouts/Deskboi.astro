@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import { Image } from "astro:assets";
 import icon from "../assets/deskboi.png";
 import "../styles/deskboi.css";
@@ -43,6 +44,7 @@ const home = zh ? zhRoot : enRoot + "?lang=en";
         }
         if (preferred === "zh-Hans") {
           url.pathname = "/deskboi/zh-hans/";
+          document.documentElement.dataset.redirecting = "true";
           location.replace(url.href);
           return;
         }
@@ -84,5 +86,6 @@ const home = zh ? zhRoot : enRoot + "?lang=en";
   </header>
   <main><slot /></main>
   <footer><a href={home}>Deskboi</a><a href={root + "support/"}>{zh ? "获取帮助" : "Get help"} →</a></footer>
+  <Analytics zh={zh} />
 </body>
 </html>

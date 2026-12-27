@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -15,18 +16,6 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-60YF2FY9NW"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-60YF2FY9NW");
-    </script>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
@@ -55,6 +44,7 @@ const {
   </head>
   <body class="loading-background bg-black text-slate-100 antialiased">
     <slot />
+    <Analytics />
     <script>
       const sectionsSeen = new Set();
       const animationObserver = new IntersectionObserver(
