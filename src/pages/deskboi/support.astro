@@ -11,27 +11,40 @@ import { testFlightURL } from "../../deskboi";
       <ol>
         <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">Apple’s TestFlight</a> on your iPhone with iOS 27.1 or later.</li>
         <li><a href={testFlightURL}>Join on TestFlight</a> and tap <strong>Install</strong>.</li>
-        <li>Open Deskboi and choose <strong>My Macs → Settings → Try the controls</strong> to practice.</li>
+        <li>In <strong>My Macs</strong>, tap the gear to open <strong>Settings</strong>, then choose <strong>Help → Practice controls</strong>. You can practice before pairing.</li>
       </ol>
     ) : <p>Beta enrollment closed</p>}
-    <h2 id="typing">Can I type in Chinese?</h2>
-    <p>Both apps currently use English. The remote keyboard sends US Mac keystrokes. You can’t send Chinese characters directly from your iPhone. If you paste text containing Chinese characters, the entire paste is rejected.</p>
+    <h2 id="typing">How do I type or paste Chinese text?</h2>
+    <p>Both apps support English and Simplified Chinese. Update both apps. On your private Mac desktop, open a document in TextEdit and click where you want to type.</p>
+    <ul>
+      <li><strong>Type.</strong> Choose a Chinese keyboard on your iPhone. For Pinyin, type a word and select a suggestion. In laptop mode on iPhone Duo, tap the globe to open the iPhone keyboard.</li>
+      <li><strong>Paste.</strong> Tap the paste icon above the keys to send plain text from your iPhone. Pressing ⌘V uses the Mac’s clipboard.</li>
+    </ul>
+    <p>Send up to 256 characters at a time. Some characters take more space, so try a shorter selection if needed. Chinese input and paste are unavailable on the lock screen, in password fields and in apps that don’t let Deskboi replace selected text.</p>
     <h2>Connect to your Mac</h2>
     <p>First time? <a href="/deskboi/mac/">Set up your Mac</a> or <a href="/deskboi/mac/#before-you-leave">test your connection before you leave</a>.</p>
     <details open id="find-mac"><summary>I can’t find my Mac</summary>
       <ol>
-        <li>While you’re at your desk, update Deskboi on the Mac first, then on your iPhone. A phone using the new sign-in method can’t find an older Mac. An older phone may still show an updated Mac but won’t connect.</li>
-        <li>In Deskboi on both devices, check <strong>Settings → Tailscale in Deskboi</strong>. Sign in to the same network. Each app registers its own device, even if you already use Tailscale separately.</li>
+        <li>Update Deskboi on your Mac first, then on your iPhone. Keep the Mac plugged in and signed in, with <strong>Allow remote access</strong> on.</li>
+        <li>Check that both Deskboi apps use the same network. On iPhone, open <strong>Settings → Tailscale</strong>. On Mac, open <strong>Settings → Tailscale in Deskboi</strong>. Each app registers its own device.</li>
         <li>If an administrator manages your Tailscale network, ask them to check that both Deskboi devices are approved and that the iPhone can reach the Mac on TCP port 49762 within Tailscale. Never forward this port on your router.</li>
-        <li>Keep the Mac plugged in and signed in. Turn on <strong>Allow remote access</strong> in Deskboi, then pull down to refresh <strong>My Macs</strong> on the iPhone.</li>
-        <li>When changing from the old connection method, approve the iPhone again at the Mac. Compare both screens before you click <strong>Allow this iPhone</strong>. You may need to set up remote unlock again.</li>
+        <li>Pull down to refresh <strong>My Macs</strong>. Once you’ve paired a Mac, only saved Macs appear here. Tap <strong>+</strong> to find another one. If you forgot the last Mac, tap <strong>Add a Mac</strong>.</li>
+        <li>If you see <strong>Approval required</strong>, tap <strong>Pair Mac</strong>. If the codes expire, tap <strong>Try pairing again</strong>. <a href="/deskboi/mac/#pair">Compare the new codes before approving.</a></li>
       </ol>
     </details>
     <details><summary>I can see the desktop but can’t click</summary>
       <p>On the Mac, check Deskboi has Accessibility permission in System Settings → Privacy &amp; Security.</p>
     </details>
     <details><summary>Can I sign in with Face ID or Touch ID?</summary>
-      <p>Approve your iPhone at the Mac, then end the session. Sign in at your Mac and open Deskboi. Turn on <strong>Allow remote unlock</strong> in Settings. On iPhone, go to <strong>My Macs → Settings → Unlock settings</strong> for that Mac. Follow the prompts to save your Mac password for use with Face ID or Touch ID. Try it at your desk before leaving. After a restart, sign in at the Mac first.</p>
+      <ol>
+        <li>Pair your iPhone, end the session and sign in at your Mac. In Deskboi, open <strong>Settings</strong> and turn on <strong>Allow remote unlock</strong>.</li>
+        <li>Lock your Mac and choose it in <strong>My Macs</strong> on your iPhone. Enter your Mac login password.</li>
+        <li>Turn on <strong>Use Face ID next time</strong> or <strong>Use Touch ID next time</strong> before tapping <strong>Unlock</strong>. Look for <strong>Password saved</strong> and test it at your desk. After a restart, sign in at the Mac first.</li>
+      </ol>
+    </details>
+    <details><summary>What if I changed my Mac password?</summary>
+      <p>In <strong>My Macs</strong>, choose <strong>Sign in with password</strong> for the locked Mac. Enter your new password and turn on <strong>Update saved password</strong> before tapping <strong>Unlock</strong>.</p>
+      <a href="/deskboi/privacy/#access">Remove a saved password or revoke access →</a>
     </details>
     <details id="desk-lock"><summary>How do I return to my Mac at the desk?</summary>
       <p>At your Mac, choose <strong>Use this Mac</strong> to end phone control. Sign in at the Mac to continue. Remote access stays on.</p>

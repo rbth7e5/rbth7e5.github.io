@@ -14,14 +14,14 @@ import { macBuild, testFlightURL } from "../../../deskboi";
       {testFlightURL && <p class="note"><a href="/deskboi/zh-hans/support/#testflight">如何通过 TestFlight 安装</a></p>}
       {!macBuild && <p class="note">Mac 版暂时无法下载。</p>}
       <p class="requirements">需要 iOS 27.1 或更新版本 <a href="/deskboi/zh-hans/mac/#requirements">Mac 和 Tailscale 要求</a></p>
-      <p class="note">目前应用界面为英文。<a href="/deskboi/zh-hans/support/#typing">了解中文输入限制</a></p>
+      <p class="note">iPhone 版和 Mac 版均支持简体中文。<a href="/deskboi/zh-hans/support/#typing">如何输入和粘贴中文</a></p>
     </div>
     <img class="art" src="/images/deskboi.svg" alt="展开的 iPhone Duo 上显示 Mac 已完成编译" width="620" height="530" />
   </section>
 
   <section class="simplicity">
     <h2>配对一次，<br/><em>下次轻点就能连。</em></h2>
-    <p>在两台设备的 Deskboi 里登录同一个 Tailscale 网络，在 Mac 上批准这台 iPhone。以后轻点 Mac 的名称即可连接，不用记 IP 地址，也不用注册 Deskboi 账号。</p>
+    <p>在两台设备的 Deskboi 里登录同一个 Tailscale 网络。在 iPhone 上轻点<strong>配对 Mac</strong>，然后在 Mac 上批准请求。下次轻点 Mac 的名称就能连接。</p>
   </section>
 
   <section class="readiness" aria-labelledby="readiness-title">
@@ -37,7 +37,7 @@ import { macBuild, testFlightURL } from "../../../deskboi";
       </svg>
       <figcaption>
         <span>在 iPhone 上断开连接后</span>
-        <strong>请确认 My Macs 显示“Mac locked”（Mac 已锁定）。</strong>
+        <strong>在“我的 Mac”中查看“Mac 已锁定”提示。</strong>
       </figcaption>
     </figure>
   </section>
@@ -46,7 +46,7 @@ import { macBuild, testFlightURL } from "../../../deskboi";
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" rx="4"/><path d="M13 26h6M12 9l4 12 2-6 5-2z"/></svg>
       <h2>整个屏幕都是触控板。</h2>
-      <p>在 iPhone 上滑动手指移动指针，轻点就能在指针所在的位置点击。把 iPhone Duo 横向半折成笔记本形态，键盘就会移到桌面下方。</p>
+      <p>在桌面任意位置滑动就能移动指针，轻点即可在指针所在的位置单击。把 iPhone Duo 横向半折成笔记本形态，就能在桌面下方打字。</p>
     </div>
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4m-9 8 2 2 5-5"/></svg>
