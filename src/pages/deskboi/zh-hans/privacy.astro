@@ -1,0 +1,29 @@
+---
+import Deskboi from "../../../layouts/Deskboi.astro";
+---
+<Deskboi title="隐私说明" description="了解 Deskboi 如何传输屏幕画面和输入、保存设备授权，以及如何管理连接记录和远程解锁。">
+  <article>
+    <h1>隐私<em>说明</em></h1>
+    <h2 id="lock">坐在 Mac 前的人能看到什么？</h2>
+    <p>Private Duo 会遮住 Mac 本机显示器上的桌面。系统提示仍可能出现在遮挡层上方，Mac 的键盘和鼠标仍可使用。如果你在 iPhone 上切换到其他应用，遮挡层下的 Mac 可能会保持解锁状态，最长一分钟。</p>
+    <h2>断开连接后，Mac 会锁定吗？</h2>
+    <p>私密会话结束时，即使连接前 Mac 已解锁，Deskboi 也会请求 macOS 锁定 Mac。坐在桌前的人可以点 <strong>Use this Mac</strong> 结束手机控制，之后必须在 Mac 上登录才能使用桌面。</p>
+    <p>在 iPhone 上断开连接后，请确认 My Macs 显示 <strong>Mac locked</strong>（Mac 已锁定）。屏幕被遮住并不代表 Mac 已锁定。如果看到警告，请<a href="/deskboi/zh-hans/support/#desk-lock">到 Mac 上检查</a>。请先更新两端的应用，旧版的锁定方式可能不同。</p>
+    <h2 id="network">Tailscale 能看到什么？</h2>
+    <p>在 Deskboi 中选择 <strong>Sign in with Tailscale</strong> 后，浏览器会打开 Tailscale 登录页。身份验证由 Tailscale 和你选择的登录服务商处理。两个应用会各自在所选网络中注册一台设备，不会更改已有的独立 Tailscale 应用及其网络设置。</p>
+    <p>Tailscale 会将设备标识符、公钥、网络地址、软件版本以及连接时间、流量等信息与你的账号关联，用于连接设备和运行网络。网络管理员可以看到已注册的设备，也可能开启额外的日志记录。Tailscale 可能在你所在国家或地区以外处理这些信息，详见 <a href="https://tailscale.com/legal/privacy-policy">Tailscale 隐私政策</a>。</p>
+    <p><strong>My Macs</strong> 通过所选网络的设备列表查找 Mac。网络中能访问 Deskboi 服务的其他设备可请求获取 Mac 的显示名称。首次连接还需要你在已解锁的 Mac 上批准这台 iPhone。只批准由你发起、且两边屏幕显示一致的请求。</p>
+    <h2>Deskboi 在设备上保存什么？</h2>
+    <p><strong>连接记录默认关闭。</strong>开启后，iPhone 最多保存 200 条连接结果，最长保留 30 天。Deskboi 不会自动上传这些记录。你可以自行决定是否导出摘要以及与谁分享。在 <strong>Settings → Connection summary</strong> 中关闭记录会清除手机上的连接结果，已导出的副本不受影响。</p>
+    <p>每台设备都在本机钥匙串中保存 Deskboi 登录密钥和受信任设备记录。Deskboi 不通过 iCloud 同步 Mac 列表。在 Mac 上选择 <strong>Devices → Trusted iPhones → Remove access</strong> 可撤销 iPhone 的访问权限。更新两端应用后，在 iPhone 上选择 <strong>My Macs → Settings → Forget this Mac</strong>（忘记这台 Mac），可清除两台设备间的配对关系和两端保存的远程解锁凭据。请让 Mac 保持在线并开启远程访问。如果无法确认移除结果，请结束会话，等 Mac 恢复连接后重试。</p>
+    <p>如果你为<strong>远程解锁</strong>保存了密码，Mac 会在本机钥匙串中保存密码的加密副本。iPhone 上的密钥仅限本机使用，并受面容 ID 或触控 ID 保护。</p>
+    <h2>屏幕画面如何传到 iPhone？</h2>
+    <p>Deskboi 在 Mac 与 iPhone 之间加密传输屏幕画面和输入内容。即使连接由 Tailscale 中继，它也无法读取这些内容。Deskboi 开发者不会收到远程会话中的画面或按键。“屏幕录制”权限让 Mac 版应用可以共享画面，“辅助功能”权限让它可以代你点击和输入。</p>
+    <h2>在 iPhone 上参与测试</h2>
+    <p>Apple 的 <a href="https://testflight.apple.com/">TestFlight</a> 会向开发者提供使用情况和崩溃报告，以及你主动提交的反馈和截图。发送前请检查截图中是否有私人信息。</p>
+    <h2>下载与支持</h2>
+    <p>这些网页、更新源和 Mac 安装包由 GitHub 托管。直接下载的 Mac 版会定期检查更新。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> 在处理请求时可能收到你的 IP 地址等技术信息。如果你通过邮件寻求帮助，开发者会收到你的邮件地址和邮件内容。</p>
+    <p>首页会根据浏览器的首选语言显示。手动切换语言后，网站会在当前浏览器中记住你的选择。清除网站数据即可重置。</p>
+    <a href="/deskboi/zh-hans/support/">联系开发者 →</a>
+  </article>
+</Deskboi>
