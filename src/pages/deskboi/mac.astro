@@ -1,4 +1,5 @@
 ---
+import DeskboiSignup from "../../components/DeskboiSignup.astro";
 import Deskboi from "../../layouts/Deskboi.astro";
 import { macBuild, macDownload, testFlightURL } from "../../deskboi";
 ---
@@ -14,6 +15,7 @@ import { macBuild, macDownload, testFlightURL } from "../../deskboi";
     {testFlightURL ? (
       <a class={macBuild ? undefined : "action"} href={testFlightURL}>Join on TestFlight</a>
     ) : <p class="note">Beta enrollment closed</p>}
+    <DeskboiSignup />
 
     <h2 id="requirements">What you’ll need</h2>
     <ul>

@@ -1,4 +1,5 @@
 ---
+import DeskboiSignup from "../../../components/DeskboiSignup.astro";
 import Deskboi from "../../../layouts/Deskboi.astro";
 import { macBuild, testFlightURL } from "../../../deskboi";
 ---
@@ -15,6 +16,7 @@ import { macBuild, testFlightURL } from "../../../deskboi";
       {!macBuild && <p class="note">Mac 版暂时无法下载。</p>}
       <p class="requirements">需要 iOS 27.1 或更新版本 <a href="/deskboi/zh-hans/mac/#requirements">Mac 和 Tailscale 要求</a></p>
       <p class="note">iPhone 版和 Mac 版均支持简体中文。<a href="/deskboi/zh-hans/support/#typing">如何输入和粘贴中文</a></p>
+      <DeskboiSignup zh />
     </div>
     <img class="art" src="/images/deskboi.svg" alt="展开的 iPhone Duo 上显示 Mac 已完成编译" width="620" height="530" />
   </section>

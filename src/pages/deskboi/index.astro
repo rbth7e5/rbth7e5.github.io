@@ -1,4 +1,5 @@
 ---
+import DeskboiSignup from "../../components/DeskboiSignup.astro";
 import Deskboi from "../../layouts/Deskboi.astro";
 import { macBuild, testFlightURL } from "../../deskboi";
 ---
@@ -15,6 +16,7 @@ import { macBuild, testFlightURL } from "../../deskboi";
       {!macBuild && <p class="note">The Mac download is currently unavailable.</p>}
       <p class="requirements">iOS 27.1 or later <a href="/deskboi/mac/#requirements">Mac &amp; Tailscale requirements</a></p>
       <p class="note">Available in English and Simplified Chinese.</p>
+      <DeskboiSignup />
     </div>
     <img class="art" src="/images/deskboi.svg" alt="Illustration of a Mac build finishing on an unfolded iPhone Duo" width="620" height="530" />
   </section>

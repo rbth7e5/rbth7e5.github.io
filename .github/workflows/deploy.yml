@@ -39,6 +39,8 @@ jobs:
       - name: Build
         env:
           DESKBOI_TESTFLIGHT_URL: ${{ vars.DESKBOI_TESTFLIGHT_URL }}
+          DESKBOI_KIT_FORM_ID: ${{ vars.DESKBOI_KIT_FORM_ID }}
+          DESKBOI_KIT_FORM_ID_ZH_HANS: ${{ vars.DESKBOI_KIT_FORM_ID_ZH_HANS }}
         run: npm run build
 
       - name: Upload artifact
