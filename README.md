@@ -32,12 +32,12 @@ Setup, support and privacy pages always honor their URL. The apps link to the ma
 
 ### Deskboi launch email
 
-On the landing and Mac setup pages, the optional form posts the email directly to Kit. The form opens a new tab so visitors keep their setup instructions. No Kit script or API key is needed. Downloads, TestFlight and analytics consent are independent of signup.
+The optional launch offer opens by default on the landing and Mac setup pages, even during the beta. The form posts the email directly to Kit. The form opens a new tab so visitors keep their setup instructions. No Kit script or API key is needed. Downloads, TestFlight and analytics consent are independent of signup.
 
 1. In Kit, create an [inline form](https://help.kit.com/en/articles/2502640-the-kit-form-builder) with only the email field. Keep the [confirmation email](https://help.kit.com/en/articles/2971364-the-all-important-double-opt-in) enabled and automatic confirmation off. Set the success message to ask visitors to check their inbox. Leave subscriber details out of redirect URLs and disable unrelated recommendations.
 2. In the HTML embed, find the form action `https://app.kit.com/forms/<number>/subscriptions`. Set the GitHub Actions repository variable `DESKBOI_KIT_FORM_ID` to just that public number. Both languages use it by default. To send localized emails, create a second form with Chinese confirmation and success text and set `DESKBOI_KIT_FORM_ID_ZH_HANS` to its number.
 3. Run the Pages workflow. A page without an applicable ID hides the signup. Clear both variables and redeploy to hide it everywhere. The signup stays available when beta enrollment closes.
-4. Verify each configured form with an address you control. Check the pending subscriber in Kit, confirm from the inbox and verify membership in the intended form. Send the launch announcement only to confirmed subscribers of these forms, once per address.
+4. Verify each configured form with an address you control. Check the pending subscriber in Kit, confirm from the inbox and verify membership in the intended form. At launch, send the App Store link and the exclusive discount only to confirmed subscribers of these forms, once per address.
 
 Run `node --test scripts/test_signup.mjs` for local build checks with synthetic IDs. The checks never submit an address.
 
