@@ -1,32 +1,32 @@
 ---
-import { kitFormID, kitFormIDZh, testFlightURL } from "../deskboi";
+import { kitFormID, kitFormIDZh } from "../deskboi";
 
 const { zh = false } = Astro.props;
 const id = zh ? kitFormIDZh : kitFormID;
 const privacy = zh ? "/deskboi/zh-hans/privacy/#launch" : "/deskboi/privacy/#launch";
 ---
 {id && (
-  <details class="launch" open={!testFlightURL}>
+  <details class="launch" open>
     <summary id="launch-title">
       <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="2" y="5" width="20" height="14" rx="3" />
         <path d="m3 7 9 6 9-6" />
       </svg>
-      {zh ? "Deskboi 上架 App Store 时通知我" : "Email me when Deskboi launches on the App Store"}
+      {zh ? "领取首发专属优惠" : "Get an exclusive launch offer"}
     </summary>
     <form action={`https://app.kit.com/forms/${id}/subscriptions`} method="post"
       target="_blank" rel="noopener noreferrer" aria-labelledby="launch-title">
       <p id="launch-purpose">{zh
-        ? "测试版免费。正式上架时，我会发一封邮件，附上下载链接和可能推出的首发优惠。"
-        : "The beta is free. I’ll send one launch email with the App Store link and any special offer for early supporters."}</p>
+        ? "留下你的邮箱，Deskboi 正式上架 App Store 时，即可享受专属折扣。"
+        : "Join the list and get a special discount when Deskboi launches on the App Store."}</p>
       <div class="fields">
         <input type="email" name="email_address" required autocomplete="email"
-          aria-label={zh ? "电子邮箱" : "Email address"} placeholder={zh ? "电子邮箱" : "Email address"}
+          aria-label={zh ? "电子邮箱" : "Email address"} placeholder={zh ? "电子邮箱" : "Your email address"}
           aria-describedby="launch-purpose launch-confirm" />
-        <button type="submit">{zh ? "通知我" : "Notify me"}</button>
+        <button type="submit">{zh ? "领取优惠" : "Get the offer"}</button>
       </div>
       <p id="launch-confirm">
-        {zh ? "Kit 会在新标签页打开。请查收邮件并确认订阅。" : "Kit opens in a new tab. Check your inbox to confirm."}{" "}
+        {zh ? "请查收邮件并确认订阅。仅在正式上架时发送一封邮件。" : "Check your inbox to confirm. One email at launch. No spam."}{" "}
         <a href={privacy}>{zh ? "隐私说明" : "Privacy"}</a>
       </p>
     </form>
@@ -34,7 +34,7 @@ const privacy = zh ? "/deskboi/zh-hans/privacy/#launch" : "/deskboi/privacy/#lau
 )}
 <style>
   .launch { max-width: 30rem; margin-top: 20px; border: 0; padding: 0; font-size: .94rem }
-  summary { display: flex; align-items: center; gap: 8px; color: var(--teal); list-style: none; min-height: 44px }
+  summary { font-size: 1.08rem; display: flex; align-items: center; gap: 8px; color: var(--teal); list-style: none; min-height: 44px }
   summary::-webkit-details-marker { display: none }
   svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round }
   summary::after {

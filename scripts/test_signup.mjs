@@ -2,14 +2,14 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
 const invite = "https://testflight.apple.com/join/example";
 
 function build(t, { id = "", zh = "", beta = "", invalid = false }) {
-  const out = mkdtempSync(join(tmpdir(), "deskboi-signup-"));
+  // Astro needs the output inside the project to find source images on a cold build.
+  const out = mkdtempSync("deskboi-signup-");
   t.after(() => rmSync(out, { recursive: true, force: true }));
   const result = spawnSync("npm", ["run", "build", "--", "--outDir", out], {
     encoding: "utf8",
@@ -33,7 +33,9 @@ test("launch signup is optional and independent of beta enrollment", t => {
     for (const root of ["/deskboi/", "/deskboi/zh-hans/"]) {
       const zh = root.includes("zh-hans");
       const id = zh ? config.zh || config.id : config.id;
-      assert.match(page(root + "privacy/"), /id="launch"/);
+      const privacy = page(root + "privacy/");
+      assert.match(privacy, /id="launch"/);
+      assert.ok(privacy.includes(zh ? "首发专属优惠" : "exclusive launch discount"));
       for (const path of [root, root + "mac/"]) {
         const html = page(path);
         assert.equal(html.includes(invite), Boolean(config.beta));
@@ -50,8 +52,11 @@ test("launch signup is optional and independent of beta enrollment", t => {
         assert.deepEqual(form.match(/name="[^"]+"/g), ['name="email_address"']);
         assert.match(form, /type="email"[^>]*required/);
         assert.ok(form.includes(`href="${root}privacy/#launch"`));
-        assert.ok(form.includes(zh ? "通知我" : "Notify me"));
-        assert.equal(/<details[^>]*\bopen\b/.test(html), !config.beta);
+        assert.match(html, /<details\b[^>]*\bopen\b[^>]*>\s*<summary[^>]*id="launch-title"/);
+        assert.ok(html.includes(zh ? "领取首发专属优惠" : "Get an exclusive launch offer"));
+        assert.ok(form.includes(zh ? "专属折扣" : "special discount"));
+        assert.ok(form.includes(zh ? "领取优惠" : "Get the offer"));
+        assert.ok(form.includes(zh ? "仅在正式上架时发送一封邮件" : "One email at launch"));
       }
     }
   }
